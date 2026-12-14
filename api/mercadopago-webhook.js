@@ -1,6 +1,7 @@
 import { WebhookSignatureValidator, InvalidWebhookSignatureError } from 'mercadopago';
-import { dbConfigured, updateOrderByFolio, updateOrderByMpOrderId, commitOrderInventory } from './_db.js';
+import { dbConfigured, updateOrderByFolio, updateOrderByMpOrderId, commitOrderInventory, getOrderByFolio } from './_db.js';
 import { metaCapiConfigured, sendPurchaseFromOrder } from './_meta-capi.js';
+import { notifyConfigured, notifyOrder } from './_notify.js';
 
 function validateWithSdk({signature,requestId,dataId,secret}){
   if(!signature||!secret) return false;
@@ -188,6 +189,25 @@ export default async function handler(req,res){
           }
         }catch(inventoryErr){
           console.error('AQUACORE_INVENTORY_COMMIT_ERROR',inventoryErr);
+        }
+      }
+
+      // Aviso por correo: una sola vez por estado (Mercado Pago repite notificaciones)
+      if(savedRow && (mapped==='approved'||mapped==='failed') && notifyConfigured()){
+        try{
+          // Se vuelve a leer el pedido: el descuento de inventario pudo agregar su marca a items
+          const fresh=(await getOrderByFolio(String(savedRow.folio)))||savedRow;
+          const items=Array.isArray(fresh.items)?fresh.items:[];
+          const marker=items.find(x=>x&&x._type==='notified')||{_type:'notified',statuses:[]};
+          if(!marker.statuses.includes(mapped)){
+            const sent=await notifyOrder(fresh,mapped);
+            if(sent?.sent){
+              const nextMarker={...marker,statuses:[...marker.statuses,mapped],updated_at:new Date().toISOString()};
+              await updateOrderByFolio(String(savedRow.folio),{items:[...items.filter(x=>!x||x._type!=='notified'),nextMarker]});
+            }
+          }
+        }catch(notifyErr){
+          console.error('AQUACORE_NOTIFY_ERROR',notifyErr?.message||notifyErr);
         }
       }
 

@@ -53,7 +53,49 @@ export async function updateOrderByMpOrderId(orderId,patch){
 
 export async function listOrders(limit=500){
   const n=Math.max(1,Math.min(1000,Number(limit)||500));
-  return request(`orders?select=*&order=created_at.desc&limit=${n}`);
+  // Solo pedidos reales: sin inventario, configuración ni leads
+  return request(`orders?select=*&payment_status=not.in.(inventory,config,lead)&order=created_at.desc&limit=${n}`);
+}
+
+export async function getOrderByFolio(folio){
+  if(!folio) return null;
+  const rows=await request(`orders?select=*&folio=eq.${encodeURIComponent(String(folio))}&limit=1`);
+  return Array.isArray(rows)?rows[0]||null:null;
+}
+
+// ---- Leads (clics a WhatsApp y pedidos que no llegaron a Mercado Pago) ----
+// Se guardan en la tabla orders con payment_status='lead'.
+export async function saveLead(record){
+  const rows=await upsertOrder({
+    mp_order_id:null,
+    customer_email:null,
+    customer_phone:null,
+    address:null,
+    city:null,
+    state:null,
+    zip:null,
+    reference:null,
+    shipping_amount:0,
+    shipping_status:'internal',
+    currency:'MXN',
+    paid_at:null,
+    ...record,
+    payment_status:'lead',
+    updated_at:new Date().toISOString()
+  });
+  return Array.isArray(rows)?rows[0]||null:null;
+}
+
+export async function listLeads({from,max=1000}={}){
+  let path=`orders?select=*&payment_status=eq.lead&order=created_at.desc&limit=${Math.max(1,Math.min(1000,Number(max)||1000))}`;
+  if(from) path+=`&created_at=gte.${encodeURIComponent(String(from))}`;
+  return request(path);
+}
+
+export async function listRecentOrders({from}={}){
+  let path='orders?select=*&payment_status=not.in.(inventory,config,lead)&order=created_at.desc&limit=1000';
+  if(from) path+=`&created_at=gte.${encodeURIComponent(String(from))}`;
+  return request(path);
 }
 
 export async function listOrdersAll({from,to,max=20000}={}){

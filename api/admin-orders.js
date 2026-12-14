@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { dbConfigured, listOrders, listOrdersAll, updateOrderByFolio, getFinanceConfig, saveFinanceConfig } from './_db.js';
+import { dbConfigured, listOrders, listOrdersAll, updateOrderByFolio, getFinanceConfig, saveFinanceConfig, getOrderByFolio, listLeads, listRecentOrders } from './_db.js';
 import { financeSummary } from './_finance.js';
 import { loadProducts } from './_pricing.js';
 
@@ -39,6 +39,80 @@ function adminState(o){
   return String(o?.admin_status||'active').toLowerCase();
 }
 
+const FOLLOWUP=['nuevo','contactado','cotizado','vendido','perdido'];
+function followupOf(o){
+  const f=(Array.isArray(o?.items)?o.items:[]).find(x=>x&&x._type==='followup');
+  return {status:FOLLOWUP.includes(f?.status)?f.status:'nuevo',note:f?.note||'',updated_at:f?.updated_at||null};
+}
+function leadOf(o){
+  return (Array.isArray(o?.items)?o.items:[]).find(x=>x&&x._type==='lead')||null;
+}
+function slim(o){
+  const lead=leadOf(o);
+  const products=(Array.isArray(o.items)?o.items:[]).filter(x=>x&&!x._type).map(x=>({id:x.id,name:x.name,code:x.code,qty:x.qty,total:x.total}));
+  return {
+    folio:o.folio,
+    created_at:o.created_at,
+    customer_name:o.customer_name,
+    customer_phone:o.customer_phone,
+    customer_email:o.customer_email,
+    city:o.city,
+    state:o.state,
+    total:Number(o.subtotal||0)+Number(o.shipping_amount||0),
+    payment_status:o.payment_status,
+    payment_status_detail:o.payment_status_detail,
+    kind:lead?.kind||null,
+    ref:lead?.ref||null,
+    source:lead?.source||null,
+    from_ad:Boolean(lead?.from_ad),
+    utm_campaign:lead?.utm_campaign||null,
+    utm_content:lead?.utm_content||null,
+    products,
+    followup:followupOf(o)
+  };
+}
+
+async function followupView(){
+  const now=Date.now();
+  const from30=new Date(now-30*24*3600*1000).toISOString();
+  const from60=new Date(now-60*24*3600*1000).toISOString();
+  const [orders,leads]=await Promise.all([listRecentOrders({from:from30}),listLeads({from:from60})]);
+  const open=o=>!['vendido','perdido'].includes(followupOf(o).status)&&adminState(o)==='active';
+
+  const rescueOrders=(Array.isArray(orders)?orders:[]).filter(o=>{
+    if(!open(o)) return false;
+    const st=normalizeStatus(o.payment_status);
+    const age=now-new Date(o.created_at).getTime();
+    return st==='failed'||(st==='pending'&&age>30*60*1000);
+  }).map(o=>({...slim(o),kind:normalizeStatus(o.payment_status)==='failed'?'pago_rechazado':'pago_sin_terminar'}));
+  const leadRows=Array.isArray(leads)?leads:[];
+  const rescueLeads=leadRows.filter(o=>open(o)&&leadOf(o)?.kind!=='whatsapp'&&new Date(o.created_at).getTime()>=now-30*24*3600*1000).map(slim);
+  const rescue=[...rescueOrders,...rescueLeads].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+
+  const list=leadRows.map(slim);
+  const byStatus=Object.fromEntries(FOLLOWUP.map(k=>[k,0]));
+  const byProduct=new Map(), byCampaign=new Map();
+  let fromAd=0;
+  for(const l of list){
+    byStatus[l.followup.status]++;
+    if(l.from_ad) fromAd++;
+    const pname=l.products[0]?.name||'Consulta general';
+    const pp=byProduct.get(pname)||{name:pname,leads:0,sold:0};
+    pp.leads++; if(l.followup.status==='vendido') pp.sold++;
+    byProduct.set(pname,pp);
+    const cname=l.utm_campaign||(l.from_ad?'Anuncio (sin nombre)':'Orgánico / directo');
+    const cc=byCampaign.get(cname)||{name:cname,leads:0,sold:0};
+    cc.leads++; if(l.followup.status==='vendido') cc.sold++;
+    byCampaign.set(cname,cc);
+  }
+  const top=m=>[...m.values()].sort((a,b)=>b.leads-a.leads).slice(0,8);
+  return {
+    rescue,
+    leads:list.slice(0,300),
+    summary:{total:list.length,fromAd,byStatus,byProduct:top(byProduct),byCampaign:top(byCampaign)}
+  };
+}
+
 export default async function handler(req,res){
   res.setHeader('cache-control','no-store');
   if(!getAdminPassword()) return res.status(503).json({error:'Panel administrativo no configurado'});
@@ -58,6 +132,32 @@ export default async function handler(req,res){
     }catch(err){
       console.error('Ad spend error',err);
       return res.status(500).json({error:'No se pudo guardar el gasto',details:String(err?.message||'').slice(0,300)});
+    }
+  }
+
+  if(req.method==='GET'&&String(req.query?.view||'')==='followup'){
+    try{
+      return res.status(200).json({ok:true,...(await followupView())});
+    }catch(err){
+      console.error('Followup view error',err);
+      return res.status(500).json({error:'No se pudo cargar el seguimiento',details:String(err?.message||'').slice(0,300)});
+    }
+  }
+
+  if(req.method==='POST'&&req.body?.action==='followup'){
+    try{
+      const folio=String(req.body?.folio||'');
+      const status=String(req.body?.status||'');
+      if(!folio||!FOLLOWUP.includes(status)) return res.status(400).json({error:'Estado no válido'});
+      const row=await getOrderByFolio(folio);
+      if(!row) return res.status(404).json({error:'No encontrado'});
+      const items=(Array.isArray(row.items)?row.items:[]).filter(x=>!x||x._type!=='followup');
+      const note=req.body?.note===undefined?followupOf(row).note:String(req.body.note||'').trim().slice(0,500);
+      await updateOrderByFolio(folio,{items:[...items,{_type:'followup',status,note,updated_at:new Date().toISOString()}]});
+      return res.status(200).json({ok:true});
+    }catch(err){
+      console.error('Followup error',err);
+      return res.status(500).json({error:'No se pudo guardar',details:String(err?.message||'').slice(0,300)});
     }
   }
 

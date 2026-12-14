@@ -97,7 +97,7 @@ export default async function handler(req,res){
     const all=await listOrdersAll({from,to,max:50000});
 
     const periodOrders=(Array.isArray(all)?all:[]).filter(o=>
-      String(o.payment_status||'').toLowerCase()!=='inventory' &&
+      !['inventory','config','lead'].includes(String(o.payment_status||'').toLowerCase()) &&
       !String(o.folio||'').startsWith('INV-') &&
       !String(o.folio||'').startsWith('CFG-') &&
       String(o.admin_status||'active').toLowerCase()!=='canceled' &&

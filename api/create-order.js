@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { dbConfigured, upsertOrder, updateOrderByFolio, getInventoryByIds } from './_db.js';
+import { dbConfigured, upsertOrder, updateOrderByFolio, getInventoryByIds, saveLead, getOrderByFolio } from './_db.js';
+import { notifyOrder } from './_notify.js';
 
 import { trackingFromRequest } from './_meta-capi.js';
 import { pricedProducts } from './_pricing.js';
@@ -32,6 +33,115 @@ function providerDetail(data){
   return parts.join(' | ')||'Respuesta inválida del proveedor de pago';
 }
 
+const str=(v,n=200)=>String(v??'').trim().slice(0,n);
+const LEAD_KINDS=['whatsapp','cotizar_envio','confirmar_existencia','sin_existencia'];
+
+function leadInfo(body,kind,ref){
+  const u=body?.utm&&typeof body.utm==='object'?body.utm:{};
+  return {
+    _type:'lead',
+    kind,
+    ref,
+    source:str(body?.source,40)||null,
+    page:str(body?.page,300)||null,
+    utm_source:str(u.utm_source,80)||null,
+    utm_medium:str(u.utm_medium,80)||null,
+    utm_campaign:str(u.utm_campaign,120)||null,
+    utm_content:str(u.utm_content,120)||null,
+    from_ad:Boolean(u.fbclid||u.utm_source),
+    created_at:new Date().toISOString()
+  };
+}
+
+function customerFields(customer){
+  return {
+    customer_name:str(customer?.name,250)||null,
+    customer_email:str(customer?.email,250)||null,
+    customer_phone:str(customer?.phone,40)||null,
+    address:str(customer?.address,300)||null,
+    city:str(customer?.city,120)||null,
+    state:str(customer?.state,120)||null,
+    zip:str(customer?.zip,10)||null,
+    reference:str(customer?.reference,300)||null
+  };
+}
+
+function lineItems(clean){
+  return clean.map(({p,qty})=>({
+    id:Number(p.id),
+    name:p.name,
+    code:p.code||null,
+    qty,
+    unit_price:Number(p.price),
+    total:Number((Number(p.price)*qty).toFixed(2))
+  }));
+}
+
+// Guarda como lead un pedido que no llegó a Mercado Pago (envío por cotizar, motor por confirmar, sin existencia)
+// y manda aviso por correo. Nunca pisa un pedido real que ya exista con ese folio.
+async function saveCustomerLead({orderId,customer,clean,kind,body}){
+  if(!dbConfigured()||!orderId||!clean?.length) return null;
+  try{
+    const existing=await getOrderByFolio(String(orderId));
+    if(existing&&String(existing.payment_status||'')!=='lead') return null;
+    const alreadyNotified=Boolean(existing);
+    const subtotal=Number(clean.reduce((s,x)=>s+Number(x.p.price)*x.qty,0).toFixed(2));
+    const record={
+      folio:str(orderId,64),
+      ...customerFields(customer),
+      items:[...lineItems(clean),leadInfo(body,kind,str(orderId,64))],
+      subtotal,
+      payment_status_detail:kind
+    };
+    const row=await saveLead(record);
+    if(!alreadyNotified) await notifyOrder(row||record,kind);
+    return row;
+  }catch(err){
+    console.error('AQUACORE_LEAD_SAVE_ERROR',err?.message||err);
+    return null;
+  }
+}
+
+async function handleLead(req,res){
+  const body=req.body||{};
+  const kind=LEAD_KINDS.includes(body.kind)?body.kind:'whatsapp';
+  if(!dbConfigured()) return res.status(200).json({ok:true,stored:false});
+  const byId=new Map((await pricedProducts(loadProducts())).map(p=>[Number(p.id),p]));
+
+  if(kind==='whatsapp'){
+    const ref=str(body.ref,12).toUpperCase().replace(/[^A-Z0-9]/g,'')||randomUUID().slice(0,6).toUpperCase();
+    const p=byId.get(Number(body.productId));
+    try{
+      await saveLead({
+        folio:`LEAD-${ref}`,
+        customer_name:p?p.name.slice(0,250):'Consulta general por WhatsApp',
+        items:[
+          ...(p?[{id:Number(p.id),name:p.name,code:p.code||null,qty:1,unit_price:Number(p.price),total:Number(p.price)}]:[]),
+          leadInfo(body,kind,ref)
+        ],
+        subtotal:p?Number(p.price):0,
+        payment_status_detail:'whatsapp'
+      });
+    }catch(err){
+      console.error('AQUACORE_LEAD_SAVE_ERROR',err?.message||err);
+      return res.status(200).json({ok:true,stored:false});
+    }
+    return res.status(200).json({ok:true,stored:true,ref});
+  }
+
+  const {orderId,customer,lines}=body;
+  if(!orderId||!Array.isArray(lines)||!lines.length||lines.length>40) return res.status(400).json({error:'Lead incompleto'});
+  const clean=[];
+  for(const line of lines){
+    const p=byId.get(Number(line.id));
+    if(!p) continue;
+    clean.push({p,qty:Math.max(1,Math.min(99,Number(line.qty)||1))});
+  }
+  if(!clean.length) return res.status(400).json({error:'Lead sin productos'});
+  const row=await saveCustomerLead({orderId,customer,clean,kind,body});
+  return res.status(200).json({ok:true,stored:Boolean(row)});
+}
+
 export default async function handler(req,res){
   const accessToken=process.env.MERCADOPAGO_ACCESS_TOKEN;
 
@@ -52,6 +162,11 @@ export default async function handler(req,res){
   }
 
   if(req.method!=='POST')return res.status(405).json({error:'Método no permitido'});
+
+  if(req.body?.action==='lead'){
+    try{return await handleLead(req,res)}
+    catch(err){console.error('Lead error',err);return res.status(200).json({ok:true,stored:false})}
+  }
 
   try{
     if(!accessToken)return res.status(503).json({error:'Pago en línea aún no activado',code:'PAYMENTS_NOT_CONFIGURED'});
@@ -92,6 +207,7 @@ export default async function handler(req,res){
           const inv=byInventory.get(Number(p.id));
           const available=Number(inv?.stock||0);
           if(inv?.managed && available<qty){
+            await saveCustomerLead({orderId,customer,clean,kind:'sin_existencia',body:{...req.body,source:'checkout'}});
             return res.status(409).json({
               error:`No hay suficiente existencia de ${p.name}.`,
               code:'OUT_OF_STOCK',
@@ -101,6 +217,7 @@ export default async function handler(req,res){
             });
           }
           if(p.cat==='Motores Mercury' && (!inv?.managed || available===1)){
+            await saveCustomerLead({orderId,customer,clean,kind:'confirmar_existencia',body:{...req.body,source:'checkout'}});
             return res.status(409).json({
               error:`La existencia de ${p.name} debe confirmarse antes del pago.`,
               code:'CONFIRM_AVAILABILITY',
@@ -128,6 +245,7 @@ export default async function handler(req,res){
     const subtotal=Number(clean.reduce((s,x)=>s+Number(x.p.price)*x.qty,0).toFixed(2));
 
     if(subtotal<FREE_SHIPPING){
+      await saveCustomerLead({orderId,customer,clean,kind:'cotizar_envio',body:{...req.body,source:'checkout'}});
       return res.status(409).json({
         error:'El pedido requiere cálculo de envío antes de cobrar.',
         code:'SHIPPING_REQUIRED',
@@ -220,7 +338,8 @@ export default async function handler(req,res){
         updated_at:new Date().toISOString()
       };
       try{
-        await upsertOrder(orderRecord);
+        const saved=await upsertOrder(orderRecord);
+        await notifyOrder((Array.isArray(saved)&&saved[0])||orderRecord,'checkout');
       }catch(dbErr){
         console.error('No se pudo guardar el pedido en Supabase',dbErr);
       }
