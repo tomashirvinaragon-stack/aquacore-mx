@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { getPricing, priceFor } from './_pricing.js';
 
 // Liga corta para compartir un producto en Facebook / WhatsApp: /p/:id
 // Facebook y WhatsApp no ejecutan JavaScript, así que aquí se entregan
@@ -19,13 +20,14 @@ function imageUrl(p){
   return `${SITE}/api/equipesca-image?name=${encodeURIComponent(p.name)}&code=${encodeURIComponent(p.code||'')}`;
 }
 
-export default function handler(req,res){
+export default async function handler(req,res){
   const id=Number(String(req.query?.id||'').replace(/\D/g,''));
   let products=[];
   try{
     products=JSON.parse(fs.readFileSync(path.join(process.cwd(),'data','products.json'),'utf8'));
   }catch{}
-  const p=products.find(x=>Number(x.id)===id);
+  let p=products.find(x=>Number(x.id)===id);
+  if(p){try{p={...p,price:priceFor(p,await getPricing()).price}}catch{}}
   if(!p){
     res.setHeader('location','/#productos');
     return res.status(302).end();

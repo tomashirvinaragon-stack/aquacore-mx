@@ -141,6 +141,20 @@ export async function syncEquipescaInventory(){
       if(byCode.has(key)){source=byCode.get(key);break}
     }
     if(!source){
+      // Si Equipesca no reporta el código, no hay existencia: se marca agotado.
+      if(sourceRows.length>=20){
+        updates.push({
+          product_id:Number(product.id),
+          stock:0,
+          low_stock_threshold:Math.max(0,Number(existing?.low_stock_threshold??2)),
+          managed:true,
+          source_code:mapped,
+          source_description:existing?.source_description||null,
+          source_file:SOURCE_NAME,
+          source_updated_at:now,
+          updated_at:now
+        });
+      }
       unmatched.push({id:Number(product.id),name:product.name,source_code:mapped,reason:'codigo_no_encontrado'});
       continue;
     }

@@ -6,6 +6,7 @@ import {
   lastAutomaticSync,
   syncEquipescaInventory
 } from './_equipesca-stock.js';
+import { getPricing, priceFor, loadProducts } from './_pricing.js';
 
 let activeSync=null;
 let lastAttemptAt=0;
@@ -65,12 +66,26 @@ async function refreshIfNeeded(rows){
   }
 }
 
+async function pricingPayload(){
+  try{
+    const pricing=await getPricing();
+    const prices={};
+    for(const p of loadProducts()) prices[p.id]=priceFor(p,pricing).price;
+    return {pricing:{usd_mxn:pricing.fx.rate,source:pricing.fx.source,set_at:pricing.fx.set_at||null},prices};
+  }catch(err){
+    console.error('Precios dinámicos no disponibles',err);
+    return {};
+  }
+}
+
 export default async function handler(req,res){
   res.setHeader('cache-control','no-store');
   if(req.method!=='GET') return res.status(405).json({error:'Método no permitido'});
 
+  const pricingOut=await pricingPayload();
+
   if(!dbConfigured()){
-    return res.status(200).json({ok:true,configured:false,inventory:[]});
+    return res.status(200).json({ok:true,configured:false,inventory:[],...pricingOut});
   }
 
   try{
@@ -80,6 +95,7 @@ export default async function handler(req,res){
       ok:true,
       configured:true,
       sync:refreshed.sync,
+      ...pricingOut,
       inventory:(Array.isArray(refreshed.rows)?refreshed.rows:[]).map(x=>({
         product_id:Number(x.product_id),
         stock:Number(x.stock||0),
@@ -90,6 +106,6 @@ export default async function handler(req,res){
     });
   }catch(err){
     console.error('Public inventory error',err);
-    return res.status(200).json({ok:true,configured:false,inventory:[]});
+    return res.status(200).json({ok:true,configured:false,inventory:[],...pricingOut});
   }
 }

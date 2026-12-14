@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import * as XLSX from 'xlsx';
-import { dbConfigured, listInventory, upsertInventoryItems } from './_db.js';
+import { dbConfigured, listInventory, upsertInventoryItems, savePricingConfig, getPricingConfig } from './_db.js';
+import { clearPricingCache } from './_pricing.js';
 
 function loadProducts(){
   const file=path.join(process.cwd(),'data','products.json');
@@ -76,6 +77,8 @@ function locateReportRows(workbook){
   const codeCol=headers.findIndex(x=>norm(x)==='codigo');
   const descCol=headers.findIndex(x=>norm(x)==='descripcion');
   const totalCol=headers.findIndex(x=>norm(x)==='total');
+  const listCol=headers.findIndex(x=>norm(x)==='precio lista');
+  const currencyCol=headers.findIndex(x=>norm(x)==='moneda');
   const rows=[];
 
   for(let i=headerIndex+1;i<matrix.length;i++){
@@ -87,7 +90,9 @@ function locateReportRows(workbook){
       code,
       description,
       descriptionNorm:norm(description),
-      total:Math.max(0,numberValue(r[totalCol]))
+      total:Math.max(0,numberValue(r[totalCol])),
+      list_price:listCol>=0?numberValue(r[listCol]):0,
+      list_currency:currencyCol>=0?(/dolar|usd/i.test(norm(r[currencyCol]))?'USD':(/peso|mxn/i.test(norm(r[currencyCol]))?'MXN':'')):''
     });
   }
   return rows;
@@ -177,8 +182,10 @@ export default async function handler(req,res){
 
     const now=new Date().toISOString();
     const updates=[];
+    const listPrices={};
     const matched=[];
     const unmatched=[];
+    const soldOut=[];
 
     for(const product of products){
       const existing=currentById.get(Number(product.id));
@@ -196,6 +203,9 @@ export default async function handler(req,res){
           source_updated_at:now,
           updated_at:now
         });
+        if(match.row.list_price>0&&match.row.list_currency){
+          listPrices[String(product.id)]={p:Number(match.row.list_price),c:match.row.list_currency};
+        }
         matched.push({
           id:Number(product.id),
           name:product.name,
@@ -204,6 +214,20 @@ export default async function handler(req,res){
           stock:Number(match.row.total||0),
           method:match.method
         });
+      }else if(match.method==='source_code_missing'&&reportRows.length>=20){
+        // El reporte solo trae productos con existencia: si su código no aparece, está agotado.
+        updates.push({
+          product_id:Number(product.id),
+          stock:0,
+          low_stock_threshold:Math.max(0,Number(existing?.low_stock_threshold??2)),
+          managed:true,
+          source_code:String(existing?.source_code||product?.equipesca_code||'').trim()||null,
+          source_description:existing?.source_description||null,
+          source_file:filename,
+          source_updated_at:now,
+          updated_at:now
+        });
+        soldOut.push({id:Number(product.id),name:product.name});
       }else{
         unmatched.push({
           id:Number(product.id),
@@ -217,12 +241,23 @@ export default async function handler(req,res){
 
     if(updates.length) await upsertInventoryItems(updates);
 
+    // Precios de lista: se actualizan con el mismo archivo (columnas "Precio Lista" y "Moneda")
+    const pricesUpdated=Object.keys(listPrices).length;
+    if(pricesUpdated){
+      const prev=(await getPricingConfig().catch(()=>null))?.list_prices||{};
+      await savePricingConfig({list_prices:{...prev,...listPrices},list_prices_updated_at:now,list_prices_file:filename});
+      clearPricingCache();
+    }
+
     return res.status(200).json({
       ok:true,
       filename,
       reportRows:reportRows.length,
       updated:updates.length,
       unmatched:unmatched.length,
+      pricesUpdated,
+      soldOut:soldOut.length,
+      soldOutProducts:soldOut,
       matched,
       unmatchedProducts:unmatched
     });

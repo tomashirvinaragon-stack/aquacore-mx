@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { dbConfigured, listInventory, upsertInventoryItem } from './_db.js';
+import { getPricing, priceFor, clearPricingCache } from './_pricing.js';
+import { savePricingConfig } from './_db.js';
 
 function loadProducts(){
   const file=path.join(process.cwd(),'data','products.json');
@@ -31,16 +33,20 @@ function authorized(req){
   return Boolean(expected&&supplied&&same(expected,supplied));
 }
 
-function merge(products,rows){
+function merge(products,rows,pricing){
   const byId=new Map((Array.isArray(rows)?rows:[]).map(x=>[Number(x.product_id),x]));
   return products.map(p=>{
     const x=byId.get(Number(p.id));
+    const pr=pricing?priceFor(p,pricing):{price:Number(p.price||0)};
     return {
       id:Number(p.id),
       cat:p.cat,
       name:p.name,
       code:p.code||'',
-      price:Number(p.price||0),
+      price:Number(pr.price||0),
+      list_price:pr.list_price??null,
+      list_currency:pr.list_currency??null,
+      dynamic_price:Boolean(pr.dynamic),
       stock:x?Number(x.stock||0):0,
       low_stock_threshold:x?Number(x.low_stock_threshold||0):2,
       managed:x?Boolean(x.managed):false,
@@ -61,8 +67,17 @@ export default async function handler(req,res){
 
   try{
     if(req.method==='GET'){
-      const [products,rows]=await Promise.all([Promise.resolve(loadProducts()),listInventory()]);
-      return res.status(200).json({ok:true,products:merge(products,rows)});
+      const [products,rows,pricing]=await Promise.all([Promise.resolve(loadProducts()),listInventory(),getPricing({fresh:true})]);
+      return res.status(200).json({ok:true,products:merge(products,rows,pricing),pricing:pricing.fx});
+    }
+
+    if(req.method==='POST'&&req.body?.action==='set_fx'){
+      const rate=Number(String(req.body?.usd_mxn??'').replace(',','.'));
+      if(!(rate>=10&&rate<=40)) return res.status(400).json({error:'Escribe un tipo de cambio válido (por ejemplo 20.38)'});
+      await savePricingConfig({usd_mxn:Number(rate.toFixed(4)),usd_mxn_set_at:new Date().toISOString()});
+      clearPricingCache();
+      const pricing=await getPricing({fresh:true});
+      return res.status(200).json({ok:true,pricing:pricing.fx});
     }
 
     if(req.method==='POST'){

@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { dbConfigured, upsertOrder, updateOrderByFolio, getInventoryByIds } from './_db.js';
 
 import { trackingFromRequest } from './_meta-capi.js';
+import { pricedProducts } from './_pricing.js';
 const FREE_SHIPPING = 5000;
 
 function loadProducts(){
@@ -72,7 +73,7 @@ export default async function handler(req,res){
       return res.status(400).json({error:'Faltan datos de facturación'});
     }
 
-    const byId=new Map(loadProducts().map(p=>[Number(p.id),p]));
+    const byId=new Map((await pricedProducts(loadProducts())).map(p=>[Number(p.id),p]));
     const clean=[];
 
     for(const line of lines){

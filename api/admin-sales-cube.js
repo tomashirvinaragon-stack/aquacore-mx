@@ -99,6 +99,7 @@ export default async function handler(req,res){
     const periodOrders=(Array.isArray(all)?all:[]).filter(o=>
       String(o.payment_status||'').toLowerCase()!=='inventory' &&
       !String(o.folio||'').startsWith('INV-') &&
+      !String(o.folio||'').startsWith('CFG-') &&
       String(o.admin_status||'active').toLowerCase()!=='canceled' &&
       (payment==='all' || paymentState(o.payment_status)===payment)
     );

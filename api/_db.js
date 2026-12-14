@@ -206,3 +206,37 @@ export async function commitOrderInventory(folio){
   await updateOrderByFolio(String(folio),{items:[...items,marker]});
   return {ok:true,already_committed:false};
 }
+
+// ---- Configuración de precios (tipo de cambio y precios de lista) ----
+// Se guarda como un renglón interno de la tabla orders (folio CFG-PRICING),
+// igual que el inventario, para no requerir tablas nuevas.
+const PRICING_FOLIO='CFG-PRICING';
+
+export async function getPricingConfig(){
+  const rows=await request(`orders?select=items,updated_at&folio=eq.${PRICING_FOLIO}&limit=1`);
+  const row=Array.isArray(rows)?rows[0]:null;
+  const item=(Array.isArray(row?.items)?row.items:[]).find(x=>x&&x._type==='pricing');
+  return item?{...item,updated_at:row.updated_at||null}:null;
+}
+
+export async function savePricingConfig(patch){
+  const current=(await getPricingConfig())||{};
+  delete current.updated_at;
+  const next={...current,...patch,_type:'pricing'};
+  const now=new Date().toISOString();
+  await upsertOrder({
+    folio:PRICING_FOLIO,
+    mp_order_id:null,
+    customer_name:'Configuración de precios AquaCore',
+    items:[next],
+    subtotal:0,
+    shipping_amount:0,
+    shipping_status:'internal',
+    payment_status:'config',
+    payment_status_detail:'pricing',
+    currency:'MXN',
+    paid_at:null,
+    updated_at:now
+  });
+  return next;
+}
