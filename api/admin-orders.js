@@ -1,5 +1,7 @@
 import crypto from 'node:crypto';
-import { dbConfigured, listOrders, updateOrderByFolio } from './_db.js';
+import { dbConfigured, listOrders, listOrdersAll, updateOrderByFolio, getFinanceConfig, saveFinanceConfig } from './_db.js';
+import { financeSummary } from './_finance.js';
+import { loadProducts } from './_pricing.js';
 
 function getAdminPassword(){
   return (
@@ -42,6 +44,33 @@ export default async function handler(req,res){
   if(!getAdminPassword()) return res.status(503).json({error:'Panel administrativo no configurado'});
   if(!authorized(req)) return res.status(401).json({error:'Contraseña incorrecta'});
   if(!dbConfigured()) return res.status(503).json({error:'Base de datos de pedidos no configurada'});
+
+  if(req.method==='POST'&&req.body?.action==='set_ad_spend'){
+    try{
+      const month=String(req.body?.month||'');
+      const amount=Number(String(req.body?.amount??'').replace(/[$,\s]/g,''));
+      if(!/^\d{4}-\d{2}$/.test(month)) return res.status(400).json({error:'Mes no válido'});
+      if(!(amount>=0&&amount<10_000_000)) return res.status(400).json({error:'Monto no válido'});
+      const cfg=await getFinanceConfig();
+      cfg.ad_spend={...(cfg.ad_spend||{}),[month]:Number(amount.toFixed(2))};
+      await saveFinanceConfig(cfg);
+      return res.status(200).json({ok:true});
+    }catch(err){
+      console.error('Ad spend error',err);
+      return res.status(500).json({error:'No se pudo guardar el gasto',details:String(err?.message||'').slice(0,300)});
+    }
+  }
+
+  if(req.method==='GET'&&String(req.query?.view||'')==='finance'){
+    try{
+      const from=new Date(Date.now()-400*24*3600*1000).toISOString();
+      const [orders,cfg]=await Promise.all([listOrdersAll({from,max:20000}),getFinanceConfig()]);
+      return res.status(200).json({ok:true,months:financeSummary(orders,loadProducts(),cfg.ad_spend||{},12)});
+    }catch(err){
+      console.error('Finance summary error',err);
+      return res.status(500).json({error:'No se pudo calcular el resumen',details:String(err?.message||'').slice(0,300)});
+    }
+  }
 
   if(req.method==='POST'){
     try{

@@ -240,3 +240,30 @@ export async function savePricingConfig(patch){
   });
   return next;
 }
+
+// ---- Configuración de finanzas (gasto en anuncios por mes) ----
+const FINANCE_FOLIO='CFG-FINANZAS';
+
+export async function getFinanceConfig(){
+  const rows=await request(`orders?select=items&folio=eq.${FINANCE_FOLIO}&limit=1`);
+  const row=Array.isArray(rows)?rows[0]:null;
+  return (Array.isArray(row?.items)?row.items:[]).find(x=>x&&x._type==='finance')||{_type:'finance',ad_spend:{}};
+}
+
+export async function saveFinanceConfig(next){
+  await upsertOrder({
+    folio:FINANCE_FOLIO,
+    mp_order_id:null,
+    customer_name:'Configuración de finanzas AquaCore',
+    items:[{...next,_type:'finance'}],
+    subtotal:0,
+    shipping_amount:0,
+    shipping_status:'internal',
+    payment_status:'config',
+    payment_status_detail:'finance',
+    currency:'MXN',
+    paid_at:null,
+    updated_at:new Date().toISOString()
+  });
+  return next;
+}
