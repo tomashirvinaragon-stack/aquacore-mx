@@ -20,7 +20,9 @@
       "Estanques de acuacultura",
       "Líneas de difusión de aire"
     ],
-    "equipesca_code": "33091"
+    "equipesca_code": "33091",
+    "list_price": 633.15,
+    "list_currency": "USD"
   },
   {
     "id": 2,
@@ -41,7 +43,9 @@
       "Sistemas con blower",
       "Líneas de aireación"
     ],
-    "equipesca_code": "54174"
+    "equipesca_code": "54174",
+    "list_price": 17.0,
+    "list_currency": "USD"
   },
   {
     "id": 3,
@@ -50,7 +54,9 @@
     "code": "PMF-10 / PRB30-510",
     "price": 8806.52,
     "icon": "🌀",
-    "equipesca_code": "33088"
+    "equipesca_code": "33088",
+    "list_price": 387.7,
+    "list_currency": "USD"
   },
   {
     "id": 4,
@@ -73,7 +79,9 @@
       "Sistemas con difusores",
       "Aplicaciones de aire continuo"
     ],
-    "equipesca_code": "33089"
+    "equipesca_code": "33089",
+    "list_price": 478.1,
+    "list_currency": "USD"
   },
   {
     "id": 5,
@@ -93,7 +101,9 @@
       "Distribución lineal de aire",
       "Estanques de acuacultura"
     ],
-    "equipesca_code": "05040"
+    "equipesca_code": "05040",
+    "list_price": 232.0,
+    "list_currency": "USD"
   },
   {
     "id": 6,
@@ -113,7 +123,9 @@
       "Sistemas con blower",
       "Estanques y tanques de cultivo"
     ],
-    "equipesca_code": "05433"
+    "equipesca_code": "05433",
+    "list_price": 251.6,
+    "list_currency": "USD"
   },
   {
     "id": 7,
@@ -133,7 +145,9 @@
       "Líneas de aireación",
       "Difusión localizada de aire"
     ],
-    "equipesca_code": "06038"
+    "equipesca_code": "06038",
+    "list_price": 10.7,
+    "list_currency": "USD"
   },
   {
     "id": 8,
@@ -153,7 +167,9 @@
       "Sistemas con blower",
       "Aireación de mayor superficie"
     ],
-    "equipesca_code": "54376"
+    "equipesca_code": "54376",
+    "list_price": 28.48,
+    "list_currency": "USD"
   },
   {
     "id": 9,
@@ -173,7 +189,9 @@
       "Estanques y tanques",
       "Sistemas con blower"
     ],
-    "equipesca_code": "05056"
+    "equipesca_code": "05056",
+    "list_price": 121.7,
+    "list_currency": "USD"
   },
   {
     "id": 10,
@@ -182,7 +200,9 @@
     "code": "PMF-12 / PRB40-420",
     "price": 8176.83,
     "icon": "🌀",
-    "equipesca_code": "33090"
+    "equipesca_code": "33090",
+    "list_price": 452.81,
+    "list_currency": "USD"
   },
   {
     "id": 11,
@@ -202,7 +222,9 @@
       "Reemplazo de componente",
       "Sistemas de aireación"
     ],
-    "equipesca_code": "05335"
+    "equipesca_code": "05335",
+    "list_price": 40.02,
+    "list_currency": "USD"
   },
   {
     "id": 12,
@@ -211,7 +233,9 @@
     "code": "PMF-16 / PRB50-520",
     "price": 14383.08,
     "icon": "🌀",
-    "equipesca_code": "38079"
+    "equipesca_code": "38079",
+    "list_price": 633.2,
+    "list_currency": "USD"
   },
   {
     "id": 13,
@@ -220,7 +244,9 @@
     "code": "PMF-20 / PRB80-660",
     "price": 46502.4,
     "icon": "🌀",
-    "equipesca_code": "36248"
+    "equipesca_code": "36248",
+    "list_price": 2100.0,
+    "list_currency": "USD"
   },
   {
     "id": 14,
@@ -243,7 +269,9 @@
       "Tilapia y otras especies acuícolas",
       "Oxigenación y circulación superficial"
     ],
-    "equipesca_code": "32549"
+    "equipesca_code": "32549",
+    "list_price": 1128.0,
+    "list_currency": "USD"
   },
   {
     "id": 15,
@@ -265,7 +293,9 @@
       "Oxigenación superficial",
       "Circulación de agua"
     ],
-    "equipesca_code": "05250"
+    "equipesca_code": "05250",
+    "list_price": 827.0,
+    "list_currency": "USD"
   },
   {
     "id": 16,
@@ -287,7 +317,9 @@
       "Oxigenación superficial",
       "Circulación de agua"
     ],
-    "equipesca_code": "33007"
+    "equipesca_code": "33007",
+    "list_price": 928.5,
+    "list_currency": "USD"
   },
   {
     "id": 17,
@@ -310,7 +342,9 @@
       "Mezcla y circulación de agua"
     ],
     "equipesca_code": "39405",
-    "image": "https://equipesca.com/cdn/shop/files/download_0ad5383b-db62-4f9e-88be-b49931a201a8.png?v=1764014374&width=533"
+    "image": "https://equipesca.com/cdn/shop/files/download_0ad5383b-db62-4f9e-88be-b49931a201a8.png?v=1764014374&width=533",
+    "list_price": 1286.6,
+    "list_currency": "USD"
   },
   {
     "id": 18,
@@ -330,7 +364,9 @@
       "Reemplazo de componente",
       "Sistemas de aireación"
     ],
-    "equipesca_code": "05338"
+    "equipesca_code": "05338",
+    "list_price": 46.98,
+    "list_currency": "USD"
   },
   {
     "id": 19,
@@ -352,7 +388,9 @@
       "Oxigenación superficial",
       "Circulación de agua"
     ],
-    "equipesca_code": "50441"
+    "equipesca_code": "50441",
+    "list_price": 1614.0,
+    "list_currency": "USD"
   },
   {
     "id": 20,
@@ -396,7 +434,9 @@
       "Mantenimiento de equipo",
       "Aplicaciones compatibles según modelo"
     ],
-    "equipesca_code": "05742"
+    "equipesca_code": "05742",
+    "list_price": 255.1,
+    "list_currency": "USD"
   },
   {
     "id": 22,
@@ -417,7 +457,9 @@
       "Mantenimiento de equipo",
       "Aplicaciones compatibles según modelo"
     ],
-    "equipesca_code": "05087"
+    "equipesca_code": "05087",
+    "list_price": 121.41,
+    "list_currency": "USD"
   },
   {
     "id": 23,
@@ -464,7 +506,9 @@
       "Circulación y mezcla de agua"
     ],
     "equipesca_code": "55921",
-    "image": "https://www.flojett.com/uploads/image/20250403/surge-splash-aerator_20250403135629.webp"
+    "image": "https://www.flojett.com/uploads/image/20250403/surge-splash-aerator_20250403135629.webp",
+    "list_price": 342.0,
+    "list_currency": "USD"
   },
   {
     "id": 25,
@@ -509,7 +553,9 @@
       "Circulación y mezcla de agua"
     ],
     "equipesca_code": "55923",
-    "image": "/assets/products/splash-cuadrado.jpg"
+    "image": "/assets/products/splash-cuadrado.jpg",
+    "list_price": 319.5,
+    "list_currency": "USD"
   },
   {
     "id": 27,
@@ -531,7 +577,9 @@
       "Circulación y mezcla de agua"
     ],
     "equipesca_code": "55924",
-    "image": "/assets/products/splash-cuadrado.jpg"
+    "image": "/assets/products/splash-cuadrado.jpg",
+    "list_price": 319.5,
+    "list_currency": "USD"
   },
   {
     "id": 28,
@@ -553,7 +601,9 @@
       "Control de calidad de agua",
       "Verificación de sistemas de aireación"
     ],
-    "equipesca_code": "32501"
+    "equipesca_code": "32501",
+    "list_price": 896.15,
+    "list_currency": "USD"
   },
   {
     "id": 29,
@@ -575,7 +625,9 @@
       "Monitoreo de calidad de agua",
       "Verificación de oxígeno disuelto"
     ],
-    "equipesca_code": "44358"
+    "equipesca_code": "44358",
+    "list_price": 1300.0,
+    "list_currency": "USD"
   },
   {
     "id": 30,
@@ -596,7 +648,9 @@
       "Deshuese",
       "Procesamiento de producto"
     ],
-    "equipesca_code": "43200"
+    "equipesca_code": "43200",
+    "list_price": 256.4,
+    "list_currency": "MXN"
   },
   {
     "id": 31,
@@ -617,7 +671,9 @@
       "Deshuese",
       "Procesamiento de pescado"
     ],
-    "equipesca_code": "03116"
+    "equipesca_code": "03116",
+    "list_price": 263.0,
+    "list_currency": "MXN"
   },
   {
     "id": 32,
@@ -639,7 +695,9 @@
       "Preparación de pescado",
       "Procesamiento de producto"
     ],
-    "equipesca_code": "03117"
+    "equipesca_code": "03117",
+    "list_price": 299.8,
+    "list_currency": "MXN"
   },
   {
     "id": 33,
@@ -660,7 +718,9 @@
       "Corte de alimentos",
       "Área de procesamiento"
     ],
-    "equipesca_code": "27219"
+    "equipesca_code": "27219",
+    "list_price": 43.4,
+    "list_currency": "MXN"
   },
   {
     "id": 34,
@@ -681,7 +741,9 @@
       "Cortes de porción",
       "Procesamiento de pescado"
     ],
-    "equipesca_code": "03133"
+    "equipesca_code": "03133",
+    "list_price": 407.2,
+    "list_currency": "MXN"
   },
   {
     "id": 35,
@@ -702,7 +764,9 @@
       "Porcionado",
       "Procesamiento de pescado"
     ],
-    "equipesca_code": "38306"
+    "equipesca_code": "38306",
+    "list_price": 1744.0,
+    "list_currency": "MXN"
   },
   {
     "id": 36,
@@ -723,7 +787,9 @@
       "Deshuese",
       "Procesamiento de pescado"
     ],
-    "equipesca_code": "27456"
+    "equipesca_code": "27456",
+    "list_price": 263.0,
+    "list_currency": "MXN"
   },
   {
     "id": 37,
@@ -744,7 +810,9 @@
       "Preparación general",
       "Área de procesamiento"
     ],
-    "equipesca_code": "03107"
+    "equipesca_code": "03107",
+    "list_price": 126.0,
+    "list_currency": "MXN"
   },
   {
     "id": 38,
@@ -765,7 +833,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según la medida requerida"
     ],
-    "equipesca_code": "43915"
+    "equipesca_code": "43915",
+    "list_price": 494.14,
+    "list_currency": "USD"
   },
   {
     "id": 39,
@@ -786,7 +856,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones pesqueras según medida"
     ],
-    "equipesca_code": "25527"
+    "equipesca_code": "25527",
+    "list_price": 1288.39,
+    "list_currency": "USD"
   },
   {
     "id": 40,
@@ -807,7 +879,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones pesqueras según medida"
     ],
-    "equipesca_code": "43933"
+    "equipesca_code": "43933",
+    "list_price": 1395.9,
+    "list_currency": "USD"
   },
   {
     "id": 41,
@@ -828,7 +902,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "00200"
+    "equipesca_code": "00200",
+    "list_price": 315.75,
+    "list_currency": "USD"
   },
   {
     "id": 42,
@@ -849,7 +925,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "48586"
+    "equipesca_code": "48586",
+    "list_price": 1109.97,
+    "list_currency": "USD"
   },
   {
     "id": 43,
@@ -870,7 +948,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones pesqueras según medida"
     ],
-    "equipesca_code": "54394"
+    "equipesca_code": "54394",
+    "list_price": 1494.08,
+    "list_currency": "USD"
   },
   {
     "id": 44,
@@ -914,7 +994,9 @@
       "Aplicaciones acuícolas",
       "Proyectos de contención según medida"
     ],
-    "equipesca_code": "55006"
+    "equipesca_code": "55006",
+    "list_price": 5133.28,
+    "list_currency": "MXN"
   },
   {
     "id": 46,
@@ -937,7 +1019,9 @@
       "Aplicaciones acuícolas",
       "Proyectos de contención según medida"
     ],
-    "equipesca_code": "47908"
+    "equipesca_code": "47908",
+    "list_price": 280.8,
+    "list_currency": "USD"
   },
   {
     "id": 47,
@@ -957,7 +1041,9 @@
       "Aplicaciones pesqueras",
       "Proyectos según medida requerida"
     ],
-    "equipesca_code": "23139"
+    "equipesca_code": "23139",
+    "list_price": 8432.72,
+    "list_currency": "MXN"
   },
   {
     "id": 48,
@@ -977,7 +1063,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "54708"
+    "equipesca_code": "54708",
+    "list_price": 10253.34,
+    "list_currency": "MXN"
   },
   {
     "id": 49,
@@ -1040,7 +1128,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones de gran formato"
     ],
-    "equipesca_code": "47885"
+    "equipesca_code": "47885",
+    "list_price": 4460.0,
+    "list_currency": "USD"
   },
   {
     "id": 52,
@@ -1061,7 +1151,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "54781"
+    "equipesca_code": "54781",
+    "list_price": 795.0,
+    "list_currency": "USD"
   },
   {
     "id": 53,
@@ -1103,7 +1195,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "49463"
+    "equipesca_code": "49463",
+    "list_price": 1563.0,
+    "list_currency": "USD"
   },
   {
     "id": 55,
@@ -1124,7 +1218,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "43926"
+    "equipesca_code": "43926",
+    "list_price": 515.16,
+    "list_currency": "USD"
   },
   {
     "id": 56,
@@ -1145,7 +1241,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "47905"
+    "equipesca_code": "47905",
+    "list_price": 1042.5,
+    "list_currency": "USD"
   },
   {
     "id": 57,
@@ -1166,7 +1264,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones de gran formato"
     ],
-    "equipesca_code": "49465"
+    "equipesca_code": "49465",
+    "list_price": 2835.0,
+    "list_currency": "USD"
   },
   {
     "id": 58,
@@ -1208,7 +1308,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "49464"
+    "equipesca_code": "49464",
+    "list_price": 2200.0,
+    "list_currency": "USD"
   },
   {
     "id": 60,
@@ -1229,7 +1331,9 @@
       "Aplicaciones ligeras",
       "Proyectos según medida requerida"
     ],
-    "equipesca_code": "17164"
+    "equipesca_code": "17164",
+    "list_price": 53.0,
+    "list_currency": "USD"
   },
   {
     "id": 61,
@@ -1250,7 +1354,9 @@
       "Aplicaciones acuícolas o pesqueras",
       "Proyectos según medida requerida"
     ],
-    "equipesca_code": "53355"
+    "equipesca_code": "53355",
+    "list_price": 1008.0,
+    "list_currency": "USD"
   },
   {
     "id": 62,
@@ -1271,7 +1377,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "47880"
+    "equipesca_code": "47880",
+    "list_price": 2400.0,
+    "list_currency": "USD"
   },
   {
     "id": 63,
@@ -1292,7 +1400,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "53219"
+    "equipesca_code": "53219",
+    "list_price": 453.08,
+    "list_currency": "USD"
   },
   {
     "id": 64,
@@ -1313,7 +1423,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones según medida"
     ],
-    "equipesca_code": "54420"
+    "equipesca_code": "54420",
+    "list_price": 963.9,
+    "list_currency": "USD"
   },
   {
     "id": 65,
@@ -1334,7 +1446,9 @@
       "Reparación de artes de pesca",
       "Aplicaciones de gran formato"
     ],
-    "equipesca_code": "54419"
+    "equipesca_code": "54419",
+    "list_price": 2068.2,
+    "list_currency": "USD"
   },
   {
     "id": 66,
@@ -1355,7 +1469,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "31882"
+    "equipesca_code": "31882",
+    "list_price": 237.8,
+    "list_currency": "MXN"
   },
   {
     "id": 67,
@@ -1376,7 +1492,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "30648"
+    "equipesca_code": "30648",
+    "list_price": 220.4,
+    "list_currency": "MXN"
   },
   {
     "id": 68,
@@ -1396,7 +1514,9 @@
       "Manipulación ligera",
       "Apoyo en tareas de almacén o procesamiento"
     ],
-    "equipesca_code": "05245"
+    "equipesca_code": "05245",
+    "list_price": 11.7,
+    "list_currency": "MXN"
   },
   {
     "id": 69,
@@ -1417,7 +1537,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "30649"
+    "equipesca_code": "30649",
+    "list_price": 220.5,
+    "list_currency": "MXN"
   },
   {
     "id": 70,
@@ -1437,7 +1559,9 @@
       "Manipulación ligera",
       "Apoyo en tareas de almacén o procesamiento"
     ],
-    "equipesca_code": "07002"
+    "equipesca_code": "07002",
+    "list_price": 11.6,
+    "list_currency": "MXN"
   },
   {
     "id": 71,
@@ -1459,7 +1583,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "27688"
+    "equipesca_code": "27688",
+    "list_price": 464.0,
+    "list_currency": "MXN"
   },
   {
     "id": 72,
@@ -1480,7 +1606,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "31881"
+    "equipesca_code": "31881",
+    "list_price": 220.4,
+    "list_currency": "MXN"
   },
   {
     "id": 73,
@@ -1502,7 +1630,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "20195"
+    "equipesca_code": "20195",
+    "list_price": 464.0,
+    "list_currency": "MXN"
   },
   {
     "id": 74,
@@ -1523,7 +1653,9 @@
       "Procesamiento",
       "Trabajo en zonas húmedas"
     ],
-    "equipesca_code": "49773"
+    "equipesca_code": "49773",
+    "list_price": 374.1,
+    "list_currency": "MXN"
   },
   {
     "id": 75,
@@ -1544,7 +1676,9 @@
       "Procesamiento",
       "Trabajo en zonas húmedas"
     ],
-    "equipesca_code": "49772"
+    "equipesca_code": "49772",
+    "list_price": 374.1,
+    "list_currency": "MXN"
   },
   {
     "id": 76,
@@ -1565,7 +1699,9 @@
       "Procesamiento",
       "Trabajo en zonas húmedas"
     ],
-    "equipesca_code": "42498"
+    "equipesca_code": "42498",
+    "list_price": 374.05,
+    "list_currency": "MXN"
   },
   {
     "id": 77,
@@ -1586,7 +1722,9 @@
       "Procesamiento",
       "Trabajo en zonas húmedas"
     ],
-    "equipesca_code": "42497"
+    "equipesca_code": "42497",
+    "list_price": 374.05,
+    "list_currency": "MXN"
   },
   {
     "id": 78,
@@ -1608,7 +1746,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "20200"
+    "equipesca_code": "20200",
+    "list_price": 327.78,
+    "list_currency": "MXN"
   },
   {
     "id": 79,
@@ -1651,7 +1791,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "27459"
+    "equipesca_code": "27459",
+    "list_price": 323.79,
+    "list_currency": "MXN"
   },
   {
     "id": 81,
@@ -1672,7 +1814,9 @@
       "Procesamiento",
       "Trabajo en zonas húmedas"
     ],
-    "equipesca_code": "49774"
+    "equipesca_code": "49774",
+    "list_price": 374.1,
+    "list_currency": "MXN"
   },
   {
     "id": 82,
@@ -1694,7 +1838,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "48971"
+    "equipesca_code": "48971",
+    "list_price": 1594.5,
+    "list_currency": "MXN"
   },
   {
     "id": 83,
@@ -1715,7 +1861,9 @@
       "Procesamiento",
       "Trabajo en zonas húmedas"
     ],
-    "equipesca_code": "49775"
+    "equipesca_code": "49775",
+    "list_price": 374.1,
+    "list_currency": "MXN"
   },
   {
     "id": 84,
@@ -1737,7 +1885,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "27689"
+    "equipesca_code": "27689",
+    "list_price": 464.0,
+    "list_currency": "MXN"
   },
   {
     "id": 85,
@@ -1759,7 +1909,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "27460"
+    "equipesca_code": "27460",
+    "list_price": 327.27,
+    "list_currency": "MXN"
   },
   {
     "id": 86,
@@ -1780,7 +1932,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "27616"
+    "equipesca_code": "27616",
+    "list_price": 160.01,
+    "list_currency": "MXN"
   },
   {
     "id": 87,
@@ -1801,7 +1955,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "27246"
+    "equipesca_code": "27246",
+    "list_price": 197.2,
+    "list_currency": "MXN"
   },
   {
     "id": 88,
@@ -1822,7 +1978,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "27195"
+    "equipesca_code": "27195",
+    "list_price": 197.2,
+    "list_currency": "MXN"
   },
   {
     "id": 89,
@@ -1843,7 +2001,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "20198"
+    "equipesca_code": "20198",
+    "list_price": 165.18,
+    "list_currency": "MXN"
   },
   {
     "id": 90,
@@ -1865,7 +2025,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "48612"
+    "equipesca_code": "48612",
+    "list_price": 1798.0,
+    "list_currency": "MXN"
   },
   {
     "id": 91,
@@ -1887,7 +2049,9 @@
       "Trabajo en ambientes húmedos",
       "Protección contra salpicaduras"
     ],
-    "equipesca_code": "31816"
+    "equipesca_code": "31816",
+    "list_price": 522.0,
+    "list_currency": "MXN"
   },
   {
     "id": 92,
@@ -1909,7 +2073,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "49751"
+    "equipesca_code": "49751",
+    "list_price": 799.42,
+    "list_currency": "USD"
   },
   {
     "id": 93,
@@ -1932,7 +2098,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "46136"
+    "equipesca_code": "46136",
+    "list_price": 1929.41,
+    "list_currency": "USD"
   },
   {
     "id": 94,
@@ -1955,7 +2123,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "50659"
+    "equipesca_code": "50659",
+    "list_price": 1149.74,
+    "list_currency": "USD"
   },
   {
     "id": 95,
@@ -1978,7 +2148,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "56041"
+    "equipesca_code": "56041",
+    "list_price": 2494.4,
+    "list_currency": "USD"
   },
   {
     "id": 96,
@@ -2001,7 +2173,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "49195"
+    "equipesca_code": "49195",
+    "list_price": 2487.82,
+    "list_currency": "USD"
   },
   {
     "id": 97,
@@ -2023,7 +2197,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "45147"
+    "equipesca_code": "45147",
+    "list_price": 1571.18,
+    "list_currency": "USD"
   },
   {
     "id": 98,
@@ -2046,7 +2222,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "54415"
+    "equipesca_code": "54415",
+    "list_price": 2528.64,
+    "list_currency": "USD"
   },
   {
     "id": 99,
@@ -2069,7 +2247,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "52686",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/6/0/60hp-twostroke-commandthrust_port.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/6/0/60hp-twostroke-commandthrust_port.png?format=jpeg",
+    "list_price": 3302.01,
+    "list_currency": "USD"
   },
   {
     "id": 100,
@@ -2093,7 +2273,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "54703"
+    "equipesca_code": "54703",
+    "list_price": 3296.46,
+    "list_currency": "USD"
   },
   {
     "id": 101,
@@ -2117,7 +2299,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "53422"
+    "equipesca_code": "53422",
+    "list_price": 3243.78,
+    "list_currency": "USD"
   },
   {
     "id": 102,
@@ -2140,7 +2324,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "13065"
+    "equipesca_code": "13065",
+    "list_price": 1934.68,
+    "list_currency": "USD"
   },
   {
     "id": 103,
@@ -2163,7 +2349,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "49098"
+    "equipesca_code": "49098",
+    "list_price": 1164.23,
+    "list_currency": "USD"
   },
   {
     "id": 104,
@@ -2186,7 +2374,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "13067"
+    "equipesca_code": "13067",
+    "list_price": 2515.47,
+    "list_currency": "USD"
   },
   {
     "id": 105,
@@ -2208,7 +2398,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "54595"
+    "equipesca_code": "54595",
+    "list_price": 1579.09,
+    "list_currency": "USD"
   },
   {
     "id": 106,
@@ -2230,7 +2422,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "27628"
+    "equipesca_code": "27628",
+    "list_price": 1536.94,
+    "list_currency": "USD"
   },
   {
     "id": 107,
@@ -2252,7 +2446,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "46639"
+    "equipesca_code": "46639",
+    "list_price": 1500.07,
+    "list_currency": "USD"
   },
   {
     "id": 108,
@@ -2275,7 +2471,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "54155"
+    "equipesca_code": "54155",
+    "list_price": 1921.51,
+    "list_currency": "USD"
   },
   {
     "id": 109,
@@ -2299,7 +2497,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "54759"
+    "equipesca_code": "54759",
+    "list_price": 4303.49,
+    "list_currency": "USD"
   },
   {
     "id": 110,
@@ -2344,7 +2544,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "48970"
+    "equipesca_code": "48970",
+    "list_price": 3210.85,
+    "list_currency": "USD"
   },
   {
     "id": 112,
@@ -2389,7 +2591,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "47398"
+    "equipesca_code": "47398",
+    "list_price": 2996.18,
+    "list_currency": "USD"
   },
   {
     "id": 114,
@@ -2411,7 +2615,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "53692"
+    "equipesca_code": "53692",
+    "list_price": 2059.79,
+    "list_currency": "USD"
   },
   {
     "id": 115,
@@ -2436,7 +2642,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "50511",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/7/5/75-90-115hp_fourstroke_seapro_port.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/7/5/75-90-115hp_fourstroke_seapro_port.png?format=jpeg",
+    "list_price": 10700.64,
+    "list_currency": "USD"
   },
   {
     "id": 116,
@@ -2462,7 +2670,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "53431",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/m/m/mm_115hp_4s_sp_wtiller_port_1.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/m/m/mm_115hp_4s_sp_wtiller_port_1.png?format=jpeg",
+    "list_price": 12708.96,
+    "list_currency": "USD"
   },
   {
     "id": 117,
@@ -2488,7 +2698,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "53032",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/m/m/mm_115hp_4s_sp_wtiller_port_1.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/m/m/mm_115hp_4s_sp_wtiller_port_1.png?format=jpeg",
+    "list_price": 10887.11,
+    "list_currency": "USD"
   },
   {
     "id": 118,
@@ -2513,7 +2725,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "27417",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/s/e/seapro_40-60hp_portside.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/s/e/seapro_40-60hp_portside.png?format=jpeg",
+    "list_price": 6513.6,
+    "list_currency": "USD"
   },
   {
     "id": 119,
@@ -2539,7 +2753,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "53047",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/s/e/seapro_40-60hp_portside_tiller.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/s/e/seapro_40-60hp_portside_tiller.png?format=jpeg",
+    "list_price": 8382.32,
+    "list_currency": "USD"
   },
   {
     "id": 120,
@@ -2610,7 +2826,9 @@
       "Pesca y embarcaciones de trabajo",
       "Navegación según la configuración del modelo"
     ],
-    "equipesca_code": "44728"
+    "equipesca_code": "44728",
+    "list_price": 1247.2,
+    "list_currency": "USD"
   },
   {
     "id": 123,
@@ -2687,7 +2905,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "13074",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/1/5/150hp_fourstroke_seapro_port_2.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/1/5/150hp_fourstroke_seapro_port_2.png?format=jpeg",
+    "list_price": 13551.66,
+    "list_currency": "USD"
   },
   {
     "id": 126,
@@ -2737,7 +2957,9 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "47041",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/7/5/75-90-115hp_fourstroke_seapro_port.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/7/5/75-90-115hp_fourstroke_seapro_port.png?format=jpeg",
+    "list_price": 12176.12,
+    "list_currency": "USD"
   },
   {
     "id": 128,
@@ -2763,6 +2985,8 @@
       "Navegación según la configuración del modelo"
     ],
     "equipesca_code": "53432",
-    "image": "https://shop.mercurymarine.com/media/catalog/product/m/m/mm_115hp_4s_sp_wtiller_port_1.png?format=jpeg"
+    "image": "https://shop.mercurymarine.com/media/catalog/product/m/m/mm_115hp_4s_sp_wtiller_port_1.png?format=jpeg",
+    "list_price": 14106.74,
+    "list_currency": "USD"
   }
 ]
