@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/productos/:slug",
-      "destination": "/producto.html"
+      "destination": "/producto"
     },
     {
       "source": "/p/:id",
