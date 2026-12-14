@@ -79,7 +79,8 @@ async function pricingPayload(){
 }
 
 export default async function handler(req,res){
-  res.setHeader('cache-control','no-store');
+  // Caché corta en la CDN: la tienda carga más rápido y el pago siempre vuelve a validar existencia y precio en el servidor
+  res.setHeader('cache-control','public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   if(req.method!=='GET') return res.status(405).json({error:'Método no permitido'});
 
   const pricingOut=await pricingPayload();
