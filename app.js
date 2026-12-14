@@ -207,8 +207,10 @@ async function init(){
     const mercury=byMercury.get(Number(p.id));
     const stockManaged=Boolean(inv?.managed);
     const availabilityKnown=!stockManaged&&typeof mercury?.available==='boolean';
+    const dayPrice=Number(inventoryOut?.prices?.[p.id]);
     return {
       ...p,
+      price:dayPrice>0?dayPrice:p.price,
       stockManaged,
       stock:Number(inv?.stock||0),
       lowStockThreshold:Number(inv?.low_stock_threshold||0),

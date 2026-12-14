@@ -52,9 +52,19 @@
       <div class="stat"><small>Agotados</small><strong id="out">0</strong></div>
     </section>
 
+    <section class="importer" id="pricingBox">
+      <h2>Dólar de hoy</h2>
+      <div class="muted">Escribe cada mañana el tipo de cambio de Equipesca (el del SEO). Los productos en dólares se recalculan solos: <b>lista × dólar × 1.07 × 1.16 × 1.042</b>. Si pasan 3 días sin capturarlo, la tienda usa el FIX de Banxico + 2.3%.</div>
+      <div class="import-grid">
+        <input id="fxInput" type="number" step="0.0001" min="10" max="40" inputmode="decimal" placeholder="Ej. 20.38">
+        <button id="fxSave" class="btn primary">Guardar dólar de hoy</button>
+      </div>
+      <div id="fxResult" class="import-result">Cargando tipo de cambio…</div>
+    </section>
+
     <section class="importer">
       <h2>Inventario de Equipesca</h2>
-      <div class="muted">AquaCore puede actualizar las existencias directamente desde Equipesca. <b>Los precios nunca se modifican con esta sincronización.</b></div>
+      <div class="muted">AquaCore puede actualizar las existencias directamente desde Equipesca. <b>La sincronización automática solo cambia existencias.</b></div>
       <div class="import-grid">
         <div><b>Sincronización automática</b><br><span class="muted">Al abrir la tienda, AquaCore refresca el stock si la última sincronización tiene más de 15 minutos.</span></div>
         <button id="syncNow" class="btn primary">Sincronizar ahora</button>
@@ -65,7 +75,7 @@
         <span class="muted" style="font-size:13px">Se configura una sola vez. Windows actualizará AquaCore cada 15 minutos usando tu Power Query de Equipesca.</span>
       </div>
       <div style="height:1px;background:var(--line);margin:16px 0"></div>
-      <div class="muted"><b>Respaldo manual:</b> si alguna vez falla la automatización, puedes seguir subiendo “Existencias actuales por sucursal”; se usará únicamente la columna <b>Total</b>.</div>
+      <div class="muted"><b>Respaldo manual:</b> si alguna vez falla la automatización, puedes seguir subiendo “Existencias actuales por sucursal”; se usan las columnas <b>Total</b> (existencias) y <b>Precio Lista</b> / <b>Moneda</b> (precios).</div>
       <div class="import-grid">
         <input id="inventoryFile" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
         <button id="importFile" class="btn ghost">Importar archivo</button>
@@ -184,6 +194,7 @@ async function load(){
   try{
     const out=await api();
     products=out.products||[];
+    showFx(out.pricing);
     $('#login').classList.add('hidden');
     render();
     await syncStatus();
@@ -311,6 +322,8 @@ async function importInventory(){
     if(!r.ok)throw new Error([out.error,out.details].filter(Boolean).join(' — ')||'No se pudo importar el archivo');
     box.className='import-result '+(out.unmatched?'warn':'good');
     box.innerHTML='<b>'+out.updated+' productos actualizados</b> de '+out.reportRows+' renglones del archivo.'+
+      (out.pricesUpdated?' '+out.pricesUpdated+' precios de lista actualizados.':'')+
+      (out.soldOut?' '+out.soldOut+' marcados como agotados (no vienen en el reporte).':'')+
       (out.unmatched?' '+out.unmatched+' producto(s) de AquaCore quedaron sin coincidencia; puedes colocar su Código Equipesca manualmente en la tabla.':' Todos los productos encontraron coincidencia.');
     await load();
   }catch(e){
@@ -322,6 +335,37 @@ async function importInventory(){
   }
 }
 
+function fxSourceLabel(fx){
+  const s=String(fx?.source||'');
+  if(s==='equipesca') return 'capturado '+(fx.set_at?new Date(fx.set_at).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'}):'');
+  if(s==='equipesca_vencido') return 'último capturado (vencido, Banxico no respondió)';
+  if(s.startsWith('banxico_fix')) return 'automático: FIX Banxico '+(fx.fix||'')+' + 2.3% (no hay captura reciente)';
+  if(s.startsWith('mercado')) return 'automático: tipo de cambio de mercado + 2.3% (no hay captura reciente)';
+  return 'predeterminado';
+}
+function showFx(fx){
+  if(!fx||!fx.rate) return;
+  const box=$('#fxResult');
+  const manual=fx.source==='equipesca';
+  box.className='import-result '+(manual?'good':'warn');
+  box.innerHTML='<b>Dólar en uso: $'+Number(fx.rate).toFixed(4)+'</b> · '+fxSourceLabel(fx);
+  if(!$('#fxInput').value) $('#fxInput').placeholder='Ej. '+Number(fx.rate).toFixed(2);
+}
+async function saveFx(){
+  const v=$('#fxInput').value.trim();
+  if(!v){alert('Escribe el dólar de Equipesca de hoy');return}
+  const btn=$('#fxSave');btn.disabled=true;btn.textContent='Guardando…';
+  try{
+    const out=await api('POST',{action:'set_fx',usd_mxn:v});
+    $('#fxInput').value='';
+    showFx(out.pricing);
+    await load();
+  }catch(e){
+    if(e.message==='AUTH'){password='';sessionStorage.removeItem('aquacore-admin-password');$('#login').classList.remove('hidden')}
+    else{$('#fxResult').className='import-result warn';$('#fxResult').textContent=e.message}
+  }finally{btn.disabled=false;btn.textContent='Guardar dólar de hoy'}
+}
+$('#fxSave').onclick=saveFx;
 $('#importFile').onclick=importInventory;
 if(password)load();
 </script>
