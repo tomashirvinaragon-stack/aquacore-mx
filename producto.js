@@ -64,8 +64,39 @@ function addToCart(p){
   window.aquaMeta?.('AddToCart',{content_ids:[String(p.id)],content_name:p.name,content_type:'product',value:Number(p.price),currency:'MXN'});
   toast('Producto agregado al carrito');
 }
+// Origen de la visita (anuncio de Meta, campaña) para el registro de leads
+function utmData(){
+  try{
+    const q=new URLSearchParams(location.search),now={};
+    ['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(k=>{const v=q.get(k);if(v)now[k]=v.slice(0,120)});
+    if(Object.keys(now).length){localStorage.setItem('aquacore-utm',JSON.stringify({...now,at:Date.now()}));return now}
+    const s=JSON.parse(localStorage.getItem('aquacore-utm')||'null');
+    if(s&&Date.now()-s.at<30*864e5){delete s.at;return s}
+  }catch{}
+  return {};
+}
+utmData();
+// Registro de leads: cada clic a WhatsApp queda guardado con una referencia corta que va en el mensaje
+function newRef(){return 'L'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function postLead(payload){
+  try{
+    const body=JSON.stringify({action:'lead',page:location.pathname+location.search,utm:utmData(),...payload});
+    if(navigator.sendBeacon&&navigator.sendBeacon('/api/create-order',new Blob([body],{type:'application/json'})))return;
+    fetch('/api/create-order',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{});
+  }catch{}
+}
+function logWaLead(source,p){const ref=newRef();postLead({kind:'whatsapp',source,productId:p?Number(p.id):null,ref});return ref}
+// Enlaces fijos de WhatsApp en la ficha ("Hablar con un asesor")
+document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href*="wa.me"]');
+  if(!a)return;
+  window.aquaMeta?.('Contact',{source:'enlace'});
+  try{const ref=logWaLead('enlace_ficha',null);const u=new URL(a.dataset.waBase||(a.dataset.waBase=a.href));u.searchParams.set('text',(u.searchParams.get('text')||'Hola AquaCore MX')+` (Ref: ${ref})`);a.href=u.toString()}catch{}
+});
 function whatsapp(p){
-  const msg=`Hola AquaCore MX. Me interesa: ${p.name} (${p.code||'sin código'}) - ${fmt(p.price)}.\n${productUrl(p)}`;
+  window.aquaMeta?.('Contact',{content_name:p.name,content_ids:[String(p.id)],content_type:'product',value:Number(p.price),currency:'MXN',source:'ficha'});
+  const ref=logWaLead('ficha',p);
+  const msg=`Hola AquaCore MX. Me interesa: ${p.name} (${p.code||'sin código'}) - ${fmt(p.price)}.\n${productUrl(p)}\nRef: ${ref}`;
   window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
 }
 async function init(){

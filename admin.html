@@ -18,10 +18,11 @@
     dialog{border:0;border-radius:20px;box-shadow:0 25px 80px #16334d30;max-width:760px;width:calc(100% - 30px);padding:0}dialog::backdrop{background:#0d2436a6}.dlg{padding:25px}.dlghead{display:flex;justify-content:space-between;gap:12px;align-items:start}.dlg h2{margin:0;color:var(--navy)}.x{border:0;background:#edf3f7;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.box{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:13px}.box small{color:var(--muted);display:block;margin-bottom:5px}.items{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
     .login{position:fixed;inset:0;background:linear-gradient(135deg,#062b4d,#0a809c);display:grid;place-items:center;z-index:100}.login-card{background:#fff;border-radius:22px;padding:30px;width:min(430px,calc(100% - 30px));box-shadow:0 30px 90px #001d2e55;text-align:center}.login-card img{height:55px}.login-card h2{color:var(--navy)}.login-card input{width:100%;border:1px solid #ccdbe5;border-radius:12px;padding:13px;margin:9px 0 11px;font:inherit}.err{color:var(--bad);min-height:20px;font-size:13px}.hidden{display:none!important}
     .fin{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:20px}.fin h2{margin:0;color:var(--navy);font-size:22px}.fin-head{display:flex;justify-content:space-between;gap:14px;align-items:end;flex-wrap:wrap}.fin-goal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.fin-goal div{background:#f7fafc;border-radius:14px;padding:14px}.fin-goal small{display:block;color:var(--muted);font-weight:700;font-size:12px}.fin-goal strong{display:block;margin-top:5px;font-size:22px;color:var(--navy)}.fin-goal strong.pos{color:var(--ok)}.fin-goal strong.neg{color:var(--bad)}.bar{height:10px;background:#e7eef3;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal))}.fin-ads{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fin-ads input{border:1px solid #cfdde7;border-radius:10px;padding:9px 10px;font:inherit;width:130px}.fin .table{min-width:760px}.fin .table td,.fin .table th{padding:10px 12px}.fin small.note{display:block;color:var(--muted);margin-top:10px;font-size:12px;line-height:1.5}
+.fu{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:20px}.fu h2{margin:0;color:var(--navy);font-size:22px}.fu .sub{color:var(--muted);margin-top:4px;font-size:14px}.rescue{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:14px}.rc{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfdfe;display:flex;flex-direction:column;gap:7px}.rc .top2{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:900;background:#eef4f8;color:#42647d}.tag.pago_rechazado,.tag.sin_existencia{background:#fdebed;color:#a62c3a}.tag.pago_sin_terminar,.tag.confirmar_existencia{background:#fff4d8;color:#915f00}.tag.cotizar_envio{background:#e8f2ff;color:#1762a5}.tag.ad{background:#e7f7ef;color:#08784a}.rc .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}.rc select,.fu select,.fu input.note{border:1px solid #cfdde7;border-radius:9px;padding:7px 8px;font:inherit;font-size:13px;background:#fff}.fu input.note{width:100%;min-width:160px}.wabtn{background:#0b8f55;color:#fff;border-radius:10px;padding:8px 12px;font-weight:850;text-decoration:none;font-size:13px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:#f3f7fa;border-radius:12px;padding:9px 12px;font-size:13px}.chip b{color:var(--navy)}.fu .table{min-width:900px}.fu .table td,.fu .table th{padding:10px 12px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}.mini h4{margin:0 0 6px;color:var(--navy);font-size:13px}.mini div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}@media(max-width:950px){.cols2{grid-template-columns:1fr}}
     @media(max-width:950px){.fin-goal{grid-template-columns:1fr 1fr}}
     @media(max-width:1200px){.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:950px){.stats{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.topin{padding:12px 15px}.wrap{padding:20px 14px 45px}}
   </style>
-  <!-- panel ganancia v2 -->
+  <!-- panel seguimiento v1 -->
 </head>
 <body>
   <div id="login" class="login">
@@ -53,6 +54,12 @@
       <div class="stat"><small>Total pedidos</small><strong id="total">0</strong></div>
     </section>
 
+    <section class="fu" id="rescueBox">
+      <h2>Por rescatar <span id="rescueCount" class="tag" style="vertical-align:middle">0</span></h2>
+      <div class="sub">Pagos que no terminaron o fueron rechazados, pedidos para cotizar envío y motores por confirmar (últimos 30 días). Escríbeles y márcalos como vendido o perdido para que salgan de aquí.</div>
+      <div id="rescue" class="rescue"></div>
+    </section>
+
     <section class="fin" id="finance">
       <div class="fin-head">
         <div><h2>Ganancia del mes</h2><div class="muted" style="color:var(--muted);margin-top:4px">Meta para dejar el empleo: 3 meses seguidos con ganancia neta de al menos <b id="goalLabel">$11,300</b>.</div></div>
@@ -66,6 +73,15 @@
       </div>
       <div class="scroll"><table class="table"><thead><tr><th>Mes</th><th>Pedidos</th><th>Ventas</th><th>Ganancia</th><th>ISR RESICO</th><th>Anuncios</th><th>Neta</th><th>Meta</th></tr></thead><tbody id="finBody"></tbody></table></div>
       <small class="note">Cálculo estimado: la ganancia se obtiene del precio de venta (lista × 1.07 × 1.16 × 1.042). ISR RESICO sobre lo cobrado sin IVA, con la tabla mensual (1% a 2.5%). No incluye IVA por pagar ni otros gastos; confírmalo con tu contador. Incluye ventas pagadas en la página y ventas manuales.</small>
+    </section>
+
+    <section class="fu" id="leadsBox">
+      <h2>Leads de WhatsApp</h2>
+      <div class="sub">Cada clic a WhatsApp desde la página queda aquí (últimos 60 días). El mensaje del cliente trae una referencia como <b>Ref: LAB12C</b>: búscala aquí para saber qué producto vio y de qué anuncio llegó, y cámbiale el estado.</div>
+      <div class="chips" id="leadChips"></div>
+      <div class="cols2"><div class="mini" id="leadProducts"></div><div class="mini" id="leadCampaigns"></div></div>
+      <div class="toolbar" style="grid-template-columns:minmax(200px,1fr) 200px;border:0;padding:0;margin-bottom:10px"><input id="leadSearch" type="search" placeholder="Buscar referencia (LAB12C), producto o campaña..."><select id="leadFilter"><option value="">Todos los estados</option><option value="nuevo">Nuevos</option><option value="contactado">Contactados</option><option value="cotizado">Cotizados</option><option value="vendido">Vendidos</option><option value="perdido">Perdidos</option></select></div>
+      <div class="scroll"><table class="table"><thead><tr><th>Fecha</th><th>Ref</th><th>Producto</th><th>Origen</th><th>Estado</th><th>Nota</th></tr></thead><tbody id="leadBody"></tbody></table></div>
     </section>
 
     <section class="toolbar">
@@ -236,6 +252,74 @@
       if(restore)restore.onclick=()=>orderAction(o.folio,'restore');
       detail.showModal();
     }
+
+    const FU_LABELS={nuevo:'Nuevo',contactado:'Contactado',cotizado:'Cotizado',vendido:'Vendido',perdido:'Perdido'};
+    const KIND_LABELS={pago_sin_terminar:'Pago sin terminar',pago_rechazado:'Pago rechazado',cotizar_envio:'Cotizar envío',confirmar_existencia:'Confirmar existencia',sin_existencia:'Sin existencia',whatsapp:'WhatsApp'};
+    const SOURCE_LABELS={catalogo:'Catálogo',ficha:'Ficha de producto',enlace:'Botón WhatsApp',enlace_ficha:'Botón en ficha',calculadora:'Calculadora aireación',motores_grandes:'Motores grandes',carrito:'Carrito',checkout:'Pago'};
+    let followup={rescue:[],leads:[],summary:{}};
+    const ago=s=>{const m=Math.round((Date.now()-new Date(s).getTime())/60000);if(m<60)return 'hace '+m+' min';const h=Math.round(m/60);if(h<48)return 'hace '+h+' h';return 'hace '+Math.round(h/24)+' días'};
+    function rescueWa(r){
+      let d=String(r.customer_phone||'').replace(/\D/g,'');if(d.length===10)d='52'+d;if(!d)return '';
+      const n=String(r.customer_name||'').trim().split(/\s+/)[0]||'';
+      const prod=(r.products||[]).map(x=>x.name).slice(0,2).join(', ');
+      const msgs={
+        pago_sin_terminar:'Hola '+n+', te escribo de AquaCore MX. Vi que dejaste pendiente tu pedido '+r.folio+' ('+prod+'). ¿Te ayudo a terminar la compra? Si prefieres, te paso datos para transferencia.',
+        pago_rechazado:'Hola '+n+', te escribo de AquaCore MX. El pago de tu pedido '+r.folio+' no pasó en Mercado Pago. ¿Lo intentamos con otra tarjeta o prefieres transferencia?',
+        cotizar_envio:'Hola '+n+', gracias por tu pedido '+r.folio+' en AquaCore MX ('+prod+'). Ya coticé el envío a '+(r.city||'tu ciudad')+': el total con flete queda en $____. ¿Te paso los datos para pagar?',
+        confirmar_existencia:'Hola '+n+', te escribo de AquaCore MX por tu pedido '+r.folio+'. Ya confirmé la existencia de '+prod+'. ¿Te mando el enlace de pago o prefieres transferencia?',
+        sin_existencia:'Hola '+n+', te escribo de AquaCore MX por tu pedido '+r.folio+'. Ese producto se nos agotó, pero tengo opciones similares. ¿Te las comparto?'
+      };
+      return 'https://wa.me/'+d+'?text='+encodeURIComponent(msgs[r.kind]||msgs.pago_sin_terminar);
+    }
+    function fuSelect(folio,st){return '<select data-fu="'+esc(folio)+'">'+Object.entries(FU_LABELS).map(([k,v])=>'<option value="'+k+'"'+(k===st?' selected':'')+'>'+v+'</option>').join('')+'</select>'}
+    async function setFollowup(folio,status,note){
+      const body={action:'followup',folio,status};if(note!==undefined)body.note=note;
+      const r=await fetch('/api/admin-orders',{method:'POST',headers:{'content-type':'application/json','x-admin-password':password},body:JSON.stringify(body)});
+      const out=await r.json().catch(()=>({}));
+      if(!r.ok){alert(out.error||'No se pudo guardar');return false}
+      return true;
+    }
+    function renderRescue(){
+      const list=followup.rescue||[];
+      $('#rescueCount').textContent=list.length;
+      $('#rescue').innerHTML=list.length?list.map(r=>{
+        const wa=rescueWa(r);
+        return '<div class="rc"><div class="top2"><span class="tag '+esc(r.kind)+'">'+esc(KIND_LABELS[r.kind]||r.kind)+'</span><span class="muted">'+esc(ago(r.created_at))+'</span></div>'+
+          '<div><b>'+esc(r.customer_name||'—')+'</b> · <span class="money">'+money(r.total)+'</span></div>'+
+          '<div class="muted">'+esc(r.customer_phone||'sin teléfono')+(r.city?' · '+esc(r.city)+(r.state?', '+esc(r.state):''):'')+'</div>'+
+          '<div class="muted">'+esc((r.products||[]).map(x=>x.qty+' × '+x.name).join(' · '))+'</div>'+
+          '<div class="muted">Folio '+esc(r.folio)+(r.payment_status_detail&&r.kind==='pago_rechazado'?' · '+esc(r.payment_status_detail):'')+'</div>'+
+          '<div class="acts">'+(wa?'<a class="wabtn" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a>':'')+fuSelect(r.folio,r.followup?.status)+'</div></div>';
+      }).join(''):'<div class="muted">Nada pendiente por rescatar. 👌</div>';
+    }
+    function renderLeads(){
+      const sm=followup.summary||{},bs=sm.byStatus||{};
+      $('#leadChips').innerHTML=['<b>'+(sm.total||0)+'</b> leads','<b>'+(sm.fromAd||0)+'</b> de anuncios','<b>'+(bs.nuevo||0)+'</b> nuevos','<b>'+(bs.cotizado||0)+'</b> cotizados','<b>'+(bs.vendido||0)+'</b> vendidos'].map(x=>'<span class="chip">'+x+'</span>').join('');
+      const mini=(t,arr)=>'<h4>'+t+'</h4>'+((arr||[]).map(x=>'<div><span>'+esc(x.name)+'</span><b>'+x.leads+(x.sold?' · '+x.sold+' vendidos':'')+'</b></div>').join('')||'<span class="muted">Sin datos todavía</span>');
+      $('#leadProducts').innerHTML=mini('Productos que más preguntan',sm.byProduct);
+      $('#leadCampaigns').innerHTML=mini('De dónde llegan',sm.byCampaign);
+      const q=$('#leadSearch').value.trim().toLowerCase(),f=$('#leadFilter').value;
+      const rows=(followup.leads||[]).filter(l=>(!f||l.followup?.status===f)&&(!q||[l.ref,l.folio,l.utm_campaign,l.customer_name,...(l.products||[]).map(x=>x.name)].some(v=>String(v||'').toLowerCase().includes(q))));
+      $('#leadBody').innerHTML=rows.length?rows.map(l=>'<tr><td>'+esc(date(l.created_at))+'</td><td><b>'+esc(l.ref||l.folio)+'</b>'+(l.kind&&l.kind!=='whatsapp'?'<div><span class="tag '+esc(l.kind)+'">'+esc(KIND_LABELS[l.kind]||l.kind)+'</span></div>':'')+'</td>'+
+        '<td>'+esc((l.products||[]).map(x=>x.name).join(', ')||'Consulta general')+(l.total?'<div class="muted">'+money(l.total)+'</div>':'')+(l.customer_phone?'<div class="muted">'+esc(l.customer_name||'')+' · '+esc(l.customer_phone)+'</div>':'')+'</td>'+
+        '<td>'+esc(SOURCE_LABELS[l.source]||l.source||'—')+(l.from_ad?' <span class="tag ad">Anuncio</span>':'')+(l.utm_campaign?'<div class="muted">'+esc(l.utm_campaign)+'</div>':'')+'</td>'+
+        '<td>'+fuSelect(l.folio,l.followup?.status)+'</td>'+
+        '<td><input class="note" data-note="'+esc(l.folio)+'" data-st="'+esc(l.followup?.status||'nuevo')+'" value="'+esc(l.followup?.note||'')+'" placeholder="Ej. cotizado 2 blowers"></td></tr>').join(''):'<tr><td colspan="6" class="muted">Todavía no hay leads con ese filtro.</td></tr>';
+      bindFollowup();
+    }
+    function bindFollowup(){
+      document.querySelectorAll('select[data-fu]').forEach(sel=>sel.onchange=async()=>{if(await setFollowup(sel.dataset.fu,sel.value))loadFollowup()});
+      document.querySelectorAll('input[data-note]').forEach(inp=>inp.onchange=()=>setFollowup(inp.dataset.note,inp.dataset.st,inp.value));
+    }
+    async function loadFollowup(){
+      try{
+        const r=await fetch('/api/admin-orders?view=followup',{headers:{'x-admin-password':password},cache:'no-store'});
+        const out=await r.json().catch(()=>({}));
+        if(!r.ok)throw new Error(out.error||'Seguimiento no disponible');
+        followup=out;renderRescue();renderLeads();
+      }catch(e){$('#rescue').innerHTML='<div class="muted">'+esc(e.message)+'</div>'}
+    }
+    $('#leadSearch').oninput=renderLeads;$('#leadFilter').onchange=renderLeads;
     const GOAL=11300;
     const MONTHS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
     const mlabel=k=>{const [y,m]=k.split('-');return MONTHS[Number(m)-1]+' '+y};
@@ -271,7 +355,7 @@
       await loadFinance();
     }
     async function load(){
-      try{render(await api());$('#login').classList.add('hidden');loadFinance()}
+      try{render(await api());$('#login').classList.add('hidden');loadFinance();loadFollowup()}
       catch(e){
         if(e.message==='AUTH'){password='';sessionStorage.removeItem('aquacore-admin-password');$('#login').classList.remove('hidden')}
         else alert(e.message);

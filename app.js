@@ -13,6 +13,28 @@ function metaCookies(){
   if(!fbc){const c=new URLSearchParams(location.search).get('fbclid');if(c)fbc=`fb.1.${Date.now()}.${c}`}
   return {fbp:get('_fbp'),fbc};
 }
+// Origen de la visita (anuncio de Meta, campaña) para el registro de leads
+function utmData(){
+  try{
+    const q=new URLSearchParams(location.search),now={};
+    ['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(k=>{const v=q.get(k);if(v)now[k]=v.slice(0,120)});
+    if(Object.keys(now).length){localStorage.setItem('aquacore-utm',JSON.stringify({...now,at:Date.now()}));return now}
+    const s=JSON.parse(localStorage.getItem('aquacore-utm')||'null');
+    if(s&&Date.now()-s.at<30*864e5){delete s.at;return s}
+  }catch{}
+  return {};
+}
+utmData();
+// Registro de leads: cada clic a WhatsApp queda guardado con una referencia corta que va en el mensaje
+function newRef(){return 'L'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function postLead(payload){
+  try{
+    const body=JSON.stringify({action:'lead',page:location.pathname+location.search,utm:utmData(),...payload});
+    if(navigator.sendBeacon&&navigator.sendBeacon('/api/create-order',new Blob([body],{type:'application/json'})))return;
+    fetch('/api/create-order',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{});
+  }catch{}
+}
+function logWaLead(source,p){const ref=newRef();postLead({kind:'whatsapp',source,productId:p?Number(p.id):null,ref});return ref}
 // Meta Pixel: clic a WhatsApp (con o sin producto)
 function metaContact(source,p){
   const params=p
@@ -99,7 +121,8 @@ function ask(id){
   const p=PRODUCTS.find(x=>x.id===id);
   if(!p)return;
   metaContact('producto',p);
-  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(`Hola AquaCore MX. Me interesa: ${p.name} (${p.code||'sin código'}) - ${fmt(p.price)}.\n${productUrl(p)}`)}`,'_blank');
+  const ref=logWaLead('catalogo',p);
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(`Hola AquaCore MX. Me interesa: ${p.name} (${p.code||'sin código'}) - ${fmt(p.price)}.\n${productUrl(p)}\nRef: ${ref}`)}`,'_blank');
 }
 function detail(id){
   const p=PRODUCTS.find(x=>x.id===id);
@@ -192,7 +215,16 @@ async function init(){
   // Clics en enlaces fijos de WhatsApp (encabezado, pie, botón flotante)
   document.addEventListener('click',e=>{
     const a=e.target.closest?.('a[href*="wa.me"]');
-    if(a) metaContact('enlace');
+    if(a){
+      metaContact('enlace');
+      // Agrega la referencia del lead al mensaje del enlace
+      try{
+        const ref=logWaLead(a.closest('.big-motors-strip')?'motores_grandes':'enlace',null);
+        const u=new URL(a.dataset.waBase||(a.dataset.waBase=a.href));
+        u.searchParams.set('text',(u.searchParams.get('text')||'Hola AquaCore MX')+` (Ref: ${ref})`);
+        a.href=u.toString();
+      }catch{}
+    }
   });
   const [catalog,inventoryOut,mercuryOut]=await Promise.all([
     fetch('data/products.json',{cache:'no-store'}).then(r=>r.json()),
@@ -277,6 +309,8 @@ async function init(){
     });
 
     if(sub<FREE_SHIPPING){
+      // Se guarda el pedido para cotizar flete y llega aviso por correo
+      postLead({kind:'cotizar_envio',source:'carrito',orderId:id,customer:d,lines:lines().map(x=>({id:x.p.id,qty:x.qty}))});
       $('#checkoutDialog').close();
       $('#successTitle').textContent='Falta calcular el envío';
       $('#successCopy').textContent=`Tu folio es ${id}. Tu compra es de ${fmt(sub)}. Te ayudamos a calcular el flete antes de cobrar.`;
@@ -291,7 +325,7 @@ async function init(){
       const r=await fetch('/api/create-order',{
         method:'POST',
         headers:{'content-type':'application/json'},
-        body:JSON.stringify({orderId:id,customer:d,lines:lines().map(x=>({id:x.p.id,qty:x.qty})),meta:metaCookies()})
+        body:JSON.stringify({orderId:id,customer:d,lines:lines().map(x=>({id:x.p.id,qty:x.qty})),meta:metaCookies(),utm:utmData()})
       });
       const out=await r.json().catch(()=>({}));
       if(!r.ok||!out.checkoutUrl){
@@ -355,7 +389,8 @@ async function init(){
     const d=Object.fromEntries(new FormData(e.currentTarget)),v=volume(),dims=d.shape==='round'?`Diámetro: ${d.diameter} m`:`Largo: ${d.length} m · Ancho: ${d.width} m`;
     const m=`Hola AquaCore MX. Quiero dimensionar un sistema de aireación.\n\nEspecie: ${d.species}\nTipo: ${d.shape==='round'?'Circular':'Rectangular'}\n${dims}\nProfundidad: ${d.depth} m\nNo. estanques: ${d.ponds}\nVolumen aprox. por estanque: ${v.one.toFixed(1)} m³\nVolumen total: ${v.total.toFixed(1)} m³\nDensidad/biomasa: ${d.density||'No indicada'}`;
     metaContact('calculadora');
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,'_blank');
+    const ref=logWaLead('calculadora',null);
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m+`\nRef: ${ref}`)}`,'_blank');
   };
   $('#mobileMenu').onclick=()=>{const n=$('#mainNav');n.classList.toggle('open')};
   $$('#mainNav a').forEach(a=>a.onclick=()=>$('#mainNav').classList.remove('open'));
