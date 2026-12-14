@@ -63,7 +63,22 @@ function addToCart(p){
   localStorage.setItem('aquacore-cart-v2',JSON.stringify(cart));
   window.aquaMeta?.('AddToCart',{content_ids:[String(p.id)],content_name:p.name,content_type:'product',value:Number(p.price),currency:'MXN'});
   toast('Producto agregado al carrito');
+  updateCartLink();
+  const go=document.querySelector('#goCheckout');
+  if(go){go.hidden=false;go.focus?.()}
 }
+// Acceso al carrito desde la ficha: lleva a la tienda con el carrito abierto
+function cartCount(){
+  try{return Object.values(JSON.parse(localStorage.getItem('aquacore-cart-v2')||'{}')).reduce((s,n)=>s+Number(n||0),0)}catch{return 0}
+}
+function updateCartLink(){
+  const a=document.querySelector('.product-cart-link');
+  if(!a)return;
+  const n=cartCount();
+  a.href='/?carrito=1#productos';
+  a.innerHTML=n?`Carrito <b>${n}</b>`:'Ver tienda';
+}
+updateCartLink();
 // Origen de la visita (anuncio de Meta, campaña) para el registro de leads
 function utmData(){
   try{
@@ -90,11 +105,9 @@ function logWaLead(source,p){const ref=newRef();postLead({kind:'whatsapp',source
 document.addEventListener('click',e=>{
   const a=e.target.closest?.('a[href*="wa.me"]');
   if(!a)return;
-  window.aquaMeta?.('Contact',{source:'enlace'});
   try{const ref=logWaLead('enlace_ficha',null);const u=new URL(a.dataset.waBase||(a.dataset.waBase=a.href));u.searchParams.set('text',(u.searchParams.get('text')||'Hola AquaCore MX')+` (Ref: ${ref})`);a.href=u.toString()}catch{}
 });
 function whatsapp(p){
-  window.aquaMeta?.('Contact',{content_name:p.name,content_ids:[String(p.id)],content_type:'product',value:Number(p.price),currency:'MXN',source:'ficha'});
   const ref=logWaLead('ficha',p);
   const msg=`Hola AquaCore MX. Me interesa: ${p.name} (${p.code||'sin código'}) - ${fmt(p.price)}.\n${productUrl(p)}\nRef: ${ref}`;
   window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
@@ -149,13 +162,16 @@ async function init(){
         <div class="net-price">Precio neto</div>
         <div class="stock-pill ${st.className}">${st.label}</div>
         ${updated?`<div class="net-price">${esc(updated)}</div>`:''}
+        <div class="single-product-actions">
+          <button class="btn primary" id="addProduct" ${soldOut?'disabled':''}>${soldOut?'Agotado':confirm?'Confirmar disponibilidad':'Agregar al carrito'}</button>
+          <a class="btn primary go-checkout" id="goCheckout" href="/?carrito=1#productos" hidden>Ir a pagar →</a>
+          <button class="btn secondary" id="waProduct">Consultar por WhatsApp</button>
+        </div>
         <div class="single-product-benefits"><span>✓ Envíos a todo México</span><span>✓ Envío gratis desde ${fmt(FREE_SHIPPING)}</span></div>
         ${p.description?`<p class="single-product-description">${esc(p.description)}</p>`:''}
         ${specs.length?`<section class="detail-section"><h2>Ficha técnica</h2><div class="spec-grid">${specs.map(s=>`<div class="spec-item">${esc(s)}</div>`).join('')}</div></section>`:''}
         ${uses.length?`<section class="detail-section"><h2>Aplicaciones</h2><ul class="detail-list compact">${uses.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`:''}
-        <div class="single-product-actions">
-          <button class="btn primary" id="addProduct" ${soldOut?'disabled':''}>${soldOut?'Agotado':confirm?'Confirmar disponibilidad':'Agregar al carrito'}</button>
-          <button class="btn secondary" id="waProduct">Consultar por WhatsApp</button>
+        <div class="single-product-actions bottom-actions">
           <button class="btn ghost" id="shareProduct">Compartir enlace</button>
         </div>
       </div>`;

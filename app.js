@@ -252,6 +252,8 @@ async function init(){
     };
   });
   renderCategories();renderFilters();renderProducts();renderCart();toggleShape();
+  // Viene de una ficha de producto con "Ir a pagar": abre el carrito
+  if(new URLSearchParams(location.search).get('carrito')==='1'&&lines().length)setTimeout(openCart,150);
   $('#cartButton').onclick=openCart;
   $('#closeCart').onclick=closeCart;
   $('#drawerBackdrop').onclick=closeCart;

@@ -4,6 +4,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/productos/:slug",
+      "destination": "/producto.html"
+    },
+    {
       "source": "/p/:id",
       "destination": "/api/equipesca-image?share=:id"
     }

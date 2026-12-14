@@ -24,3 +24,19 @@ dialog{border:0;border-radius:25px;padding:0;box-shadow:0 35px 110px rgba(0,0,0,
 .stock-unknown{background:#eef4f8;color:#557086}
 .add-btn:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.2)}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---- Auditoría dic 2026: celular, ficha y validaciones ---- */
+.form-grid input:invalid:not(:placeholder-shown):not(:focus){border-color:#d9a3aa}
+.go-checkout{text-decoration:none;text-align:center}
+.product-cart-link b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#fff;color:var(--navy);font-size:12px;margin-left:6px}
+.single-product-actions{margin-top:18px}
+.single-product-actions.bottom-actions{margin-top:22px}
+.single-product-actions+.single-product-benefits{margin-top:14px}
+@media(max-width:760px){.cart-button:before{content:"🛒";font-size:16px}}
+@media(max-width:470px){
+  .category-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .category-card{min-height:92px;padding:13px;border-radius:16px}
+  .category-card b{font-size:14px;margin:6px 0 2px}
+  .category-card:after{width:64px;height:64px;right:-18px;top:-20px}
+}
+.go-checkout[hidden]{display:none!important}

@@ -10,11 +10,10 @@
   <meta property="og:type" content="website">
   <title>AquaCore MX | Equipos para acuacultura y pesca</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261214audit">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"OnlineStore","name":"AquaCore MX","description":"Equipos y soluciones para acuacultura y pesca comercial","telephone":"+52 644 212 7571","areaServed":"MX","priceRange":"$$"}
   </script>
@@ -178,9 +177,9 @@
       <span class="eyebrow">FINALIZAR PEDIDO</span><h2>Datos de entrega</h2>
       <div class="order-mini" id="orderMini"></div>
       <div class="form-grid">
-        <label>Nombre completo<input required name="name" autocomplete="name"></label><label>Teléfono<input required name="phone" inputmode="tel" autocomplete="tel"></label>
+        <label>Nombre completo<input required name="name" autocomplete="name" minlength="3"></label><label>Teléfono (10 dígitos)<input required name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[\s\d()+-]*\d{3}[\s.-]?\d{3}[\s.-]?\d{4}" title="Escribe tu número a 10 dígitos, por ejemplo 644 123 4567"></label>
         <label class="wide">Correo<input required name="email" type="email" autocomplete="email"></label><label class="wide">Dirección<input required name="address" autocomplete="street-address"></label>
-        <label>Ciudad<input required name="city"></label><label>Estado<input required name="state"></label><label>C.P.<input required name="zip" inputmode="numeric" autocomplete="postal-code"></label><label>Referencia<input name="reference"></label>
+        <label>Ciudad<input required name="city" autocomplete="address-level2"></label><label>Estado<select required name="state" autocomplete="address-level1"><option value="">Selecciona…</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Ciudad de México</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select></label><label>C.P.<input required name="zip" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}" maxlength="5" title="Código postal de 5 dígitos"></label><label>Referencia<input name="reference" placeholder="Entre calles, color de casa, horario"></label>
       </div>
       <div class="invoice-request">
         <label class="checkbox invoice-toggle"><input id="invoiceRequired" name="invoice_required" value="yes" type="checkbox"> <span><strong>Requiero factura</strong><small>Captura los datos tal como aparecen en tu constancia de situación fiscal.</small></span></label>
@@ -205,6 +204,6 @@
 
   <a class="whatsapp-float" href="https://wa.me/526442127571?text=Hola%20AquaCore%20MX" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261214leads"></script>
+  <script src="app.js?v=20261214audit"></script>
 </body>
 </html>
