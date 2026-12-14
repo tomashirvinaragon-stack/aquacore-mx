@@ -17,6 +17,8 @@
     .empty{padding:50px;text-align:center;color:var(--muted)}.linkbtn{border:0;background:none;color:var(--blue);font-weight:900;cursor:pointer;padding:0}.rowactions{display:flex;gap:10px;align-items:center;white-space:nowrap}.wa{color:#0b8f55}.danger{background:#fdebed;color:#a62c3a}.warnbtn{background:#fff4d8;color:#915f00}.actionbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.smallbtn{border:0;border-radius:11px;padding:10px 13px;font-weight:850;cursor:pointer}.fulfill{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:15px;background:#f8fbfd}.fulfill h3{margin:0 0 12px;color:var(--navy);font-size:16px}.fulfill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fulfill-grid label{font-size:12px;font-weight:800;color:var(--muted)}.fulfill-grid input,.fulfill-grid select{width:100%;margin-top:5px;border:1px solid #cfdde7;border-radius:10px;padding:10px;font:inherit;background:#fff}.delivery{display:inline-flex;padding:6px 9px;border-radius:999px;font-size:12px;font-weight:900}.delivery.to_fulfill{background:#eef4f8;color:#42647d}.delivery.preparing{background:#fff4d8;color:#915f00}.delivery.shipped{background:#e8f2ff;color:#1762a5}.delivery.delivered{background:#e7f7ef;color:#08784a}
     dialog{border:0;border-radius:20px;box-shadow:0 25px 80px #16334d30;max-width:760px;width:calc(100% - 30px);padding:0}dialog::backdrop{background:#0d2436a6}.dlg{padding:25px}.dlghead{display:flex;justify-content:space-between;gap:12px;align-items:start}.dlg h2{margin:0;color:var(--navy)}.x{border:0;background:#edf3f7;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.box{background:#f7fafc;border:1px solid var(--line);border-radius:14px;padding:13px}.box small{color:var(--muted);display:block;margin-bottom:5px}.items{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
     .login{position:fixed;inset:0;background:linear-gradient(135deg,#062b4d,#0a809c);display:grid;place-items:center;z-index:100}.login-card{background:#fff;border-radius:22px;padding:30px;width:min(430px,calc(100% - 30px));box-shadow:0 30px 90px #001d2e55;text-align:center}.login-card img{height:55px}.login-card h2{color:var(--navy)}.login-card input{width:100%;border:1px solid #ccdbe5;border-radius:12px;padding:13px;margin:9px 0 11px;font:inherit}.err{color:var(--bad);min-height:20px;font-size:13px}.hidden{display:none!important}
+    .fin{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:20px}.fin h2{margin:0;color:var(--navy);font-size:22px}.fin-head{display:flex;justify-content:space-between;gap:14px;align-items:end;flex-wrap:wrap}.fin-goal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.fin-goal div{background:#f7fafc;border-radius:14px;padding:14px}.fin-goal small{display:block;color:var(--muted);font-weight:700;font-size:12px}.fin-goal strong{display:block;margin-top:5px;font-size:22px;color:var(--navy)}.fin-goal strong.pos{color:var(--ok)}.fin-goal strong.neg{color:var(--bad)}.bar{height:10px;background:#e7eef3;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal))}.fin-ads{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fin-ads input{border:1px solid #cfdde7;border-radius:10px;padding:9px 10px;font:inherit;width:130px}.fin .table{min-width:760px}.fin .table td,.fin .table th{padding:10px 12px}.fin small.note{display:block;color:var(--muted);margin-top:10px;font-size:12px;line-height:1.5}
+    @media(max-width:950px){.fin-goal{grid-template-columns:1fr 1fr}}
     @media(max-width:1200px){.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:950px){.stats{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.topin{padding:12px 15px}.wrap{padding:20px 14px 45px}}
   </style>
 </head>
@@ -48,6 +50,21 @@
       <div class="stat"><small>Cancelados</small><strong id="canceled">0</strong></div>
       <div class="stat"><small>Archivados</small><strong id="archived">0</strong></div>
       <div class="stat"><small>Total pedidos</small><strong id="total">0</strong></div>
+    </section>
+
+    <section class="fin" id="finance">
+      <div class="fin-head">
+        <div><h2>Ganancia del mes</h2><div class="muted" style="color:var(--muted);margin-top:4px">Meta para dejar el empleo: 3 meses seguidos con ganancia neta de al menos <b id="goalLabel">$11,300</b>.</div></div>
+        <div class="fin-ads"><select id="adMonth" style="border:1px solid #cfdde7;border-radius:10px;padding:9px 10px;font:inherit"></select><input id="adAmount" type="number" min="0" step="1" placeholder="Gasto anuncios"><button id="adSave" class="btn ghost">Guardar gasto</button></div>
+      </div>
+      <div class="fin-goal">
+        <div><small>Ventas cobradas (mes)</small><strong id="fSales">$0</strong></div>
+        <div><small>Tu ganancia (15% motores / 20% otros)</small><strong id="fGross">$0</strong></div>
+        <div><small>ISR RESICO estimado + anuncios</small><strong id="fCosts">$0</strong></div>
+        <div><small>Ganancia neta</small><strong id="fNet">$0</strong><div class="bar"><i id="fBar" style="width:0%"></i></div></div>
+      </div>
+      <div class="scroll"><table class="table"><thead><tr><th>Mes</th><th>Pedidos</th><th>Ventas</th><th>Ganancia</th><th>ISR RESICO</th><th>Anuncios</th><th>Neta</th><th>Meta</th></tr></thead><tbody id="finBody"></tbody></table></div>
+      <small class="note">Cálculo estimado: la ganancia se obtiene del precio de venta (lista × 1.07 × 1.16 × 1.042). ISR RESICO sobre lo cobrado sin IVA, con la tabla mensual (1% a 2.5%). No incluye IVA por pagar ni otros gastos; confírmalo con tu contador. Incluye ventas pagadas en la página y ventas manuales.</small>
     </section>
 
     <section class="toolbar">
@@ -218,14 +235,50 @@
       if(restore)restore.onclick=()=>orderAction(o.folio,'restore');
       detail.showModal();
     }
+    const GOAL=11300;
+    const MONTHS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const mlabel=k=>{const [y,m]=k.split('-');return MONTHS[Number(m)-1]+' '+y};
+    const mxn=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(Number(n||0));
+    async function loadFinance(){
+      try{
+        const r=await fetch('/api/admin-orders?view=finance',{headers:{'x-admin-password':password},cache:'no-store'});
+        const out=await r.json().catch(()=>({}));
+        if(!r.ok)throw new Error(out.error||'Resumen no disponible');
+        const ms=out.months||[];const cur=ms[0]||{};
+        $('#goalLabel').textContent=mxn(GOAL);
+        $('#fSales').textContent=mxn(cur.sales);
+        $('#fGross').textContent=mxn(cur.gross_profit);
+        $('#fCosts').textContent=mxn((cur.isr||0)+(cur.ad_spend||0));
+        $('#fNet').textContent=mxn(cur.net_profit);
+        $('#fNet').className=(cur.net_profit||0)>=0?'pos':'neg';
+        $('#fBar').style.width=Math.max(0,Math.min(100,(cur.net_profit||0)/GOAL*100))+'%';
+        $('#finBody').innerHTML=ms.map(m=>'<tr><td><b>'+mlabel(m.month)+'</b></td><td>'+m.orders+'</td><td>'+mxn(m.sales)+'</td><td>'+mxn(m.gross_profit)+'</td><td>'+mxn(m.isr)+' <span style="color:var(--muted)">('+(m.isr_rate*100).toFixed(1)+'%)</span></td><td>'+mxn(m.ad_spend)+'</td><td style="font-weight:800;color:'+(m.net_profit>=0?'var(--ok)':'var(--bad)')+'">'+mxn(m.net_profit)+'</td><td>'+(m.net_profit>=GOAL?'✅':Math.round(Math.max(0,m.net_profit)/GOAL*100)+'%')+'</td></tr>').join('');
+        const sel=$('#adMonth');const prev=sel.value;
+        sel.innerHTML=ms.map(m=>'<option value="'+m.month+'">'+mlabel(m.month)+'</option>').join('');
+        if(prev)sel.value=prev;
+        const chosen=ms.find(m=>m.month===sel.value);
+        $('#adAmount').placeholder=chosen&&chosen.ad_spend?String(chosen.ad_spend):'Gasto anuncios';
+      }catch(e){$('#finBody').innerHTML='<tr><td colspan="8" style="color:var(--muted)">'+esc(e.message)+'</td></tr>'}
+    }
+    async function saveAdSpend(){
+      const amount=$('#adAmount').value;
+      if(amount===''){alert('Escribe lo que gastaste en anuncios ese mes (lo ves en Facturación de Meta)');return}
+      const r=await fetch('/api/admin-orders',{method:'POST',headers:{'content-type':'application/json','x-admin-password':password},body:JSON.stringify({action:'set_ad_spend',month:$('#adMonth').value,amount})});
+      const out=await r.json().catch(()=>({}));
+      if(!r.ok){alert(out.error||'No se pudo guardar');return}
+      $('#adAmount').value='';
+      await loadFinance();
+    }
     async function load(){
-      try{render(await api());$('#login').classList.add('hidden')}
+      try{render(await api());$('#login').classList.add('hidden');loadFinance()}
       catch(e){
         if(e.message==='AUTH'){password='';sessionStorage.removeItem('aquacore-admin-password');$('#login').classList.remove('hidden')}
         else alert(e.message);
       }
     }
     $('#loginForm').onsubmit=async e=>{e.preventDefault();password=$('#password').value;sessionStorage.setItem('aquacore-admin-password',password);$('#loginError').textContent='';try{await load()}catch{}};
+    $('#adSave').onclick=saveAdSpend;
+    $('#adMonth').onchange=()=>{$('#adAmount').value='';loadFinance()};
     $('#refresh').onclick=load; $('#filter').onclick=load; $('#search').onkeydown=e=>{if(e.key==='Enter')load()}; $('#status').onchange=load;
     $('#logout').onclick=()=>{password='';sessionStorage.removeItem('aquacore-admin-password');$('#password').value='';$('#login').classList.remove('hidden')};
     $('#csv').onclick=()=>{
